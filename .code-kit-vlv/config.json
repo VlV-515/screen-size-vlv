@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "language": "es",
+  "caveman": {
+    "installed": true,
+    "defaultMode": "ultra",
+    "source": "repo-local-guidance"
+  }
+}
