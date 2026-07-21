@@ -3,11 +3,12 @@ import SwiftUI
 
 final class PreferencesWindowController: NSWindowController {
     private let settings: SettingsStore
+    private let presentation = PreferencesPresentation()
 
     init(settings: SettingsStore) {
         self.settings = settings
 
-        let rootView = PreferencesView(settings: settings)
+        let rootView = PreferencesView(settings: settings, presentation: presentation)
         let hostingView = NSHostingView(rootView: rootView)
         let window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 620, height: 720),
@@ -27,7 +28,10 @@ final class PreferencesWindowController: NSWindowController {
         nil
     }
 
-    func show() {
+    func show(tab: PreferencesTab? = nil) {
+        if let tab {
+            presentation.selectedTab = tab
+        }
         refreshTitle()
         window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -38,22 +42,28 @@ final class PreferencesWindowController: NSWindowController {
     }
 }
 
-private enum PreferencesTab: String, CaseIterable, Identifiable {
+enum PreferencesTab: String, CaseIterable, Identifiable {
     case general
     case shortcuts
+    case about
 
     var id: String { rawValue }
 }
 
+final class PreferencesPresentation: ObservableObject {
+    @Published var selectedTab: PreferencesTab = .general
+}
+
 struct PreferencesView: View {
     @ObservedObject var settings: SettingsStore
-    @State private var selectedTab: PreferencesTab = .general
+    @ObservedObject var presentation: PreferencesPresentation
 
     var body: some View {
         VStack(spacing: 0) {
-            Picker("", selection: $selectedTab) {
+            Picker("", selection: $presentation.selectedTab) {
                 Label(settings.t(.general), systemImage: "gearshape").tag(PreferencesTab.general)
                 Label(settings.t(.shortcuts), systemImage: "command").tag(PreferencesTab.shortcuts)
+                Label(settings.t(.about), systemImage: "info.circle").tag(PreferencesTab.about)
             }
             .pickerStyle(.segmented)
             .labelStyle(.titleAndIcon)
@@ -63,11 +73,13 @@ struct PreferencesView: View {
             Divider()
 
             Group {
-                switch selectedTab {
+                switch presentation.selectedTab {
                 case .general:
                     GeneralPane(settings: settings)
                 case .shortcuts:
                     ShortcutsPane(settings: settings)
+                case .about:
+                    AboutPane(settings: settings)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -76,6 +88,78 @@ struct PreferencesView: View {
         .background(KeyCaptureView(isActive: settings.recordingAction != nil) { event in
             settings.capture(event: event)
         })
+    }
+}
+
+private struct AboutPane: View {
+    @ObservedObject var settings: SettingsStore
+
+    private let appRepositoryURL = URL(string: "https://github.com/VlV-515/screen-size-vlv")!
+    private let profileURL = URL(string: "https://github.com/VlV-515")!
+    private let licenseURL = URL(string: "https://github.com/VlV-515/screen-size-vlv/blob/main/LICENSE")!
+
+    private var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 36)
+
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .interpolation(.high)
+                .frame(width: 88, height: 88)
+
+            Text(settings.t(.appName))
+                .font(.system(size: 24, weight: .semibold))
+                .padding(.top, 14)
+
+            Text("\(settings.t(.version)) \(version)")
+                .foregroundStyle(.secondary)
+                .padding(.top, 4)
+
+            Divider()
+                .frame(maxWidth: 360)
+                .padding(.vertical, 28)
+
+            Text(settings.t(.createdBy))
+                .foregroundStyle(.secondary)
+
+            HStack(spacing: 12) {
+                AboutLink(title: settings.t(.githubProfile), systemImage: "person.crop.circle", url: profileURL)
+                AboutLink(title: settings.t(.projectOnGitHub), systemImage: "chevron.left.forwardslash.chevron.right", url: appRepositoryURL)
+                AboutLink(title: settings.t(.mitLicense), systemImage: "doc.text", url: licenseURL)
+            }
+            .padding(.top, 14)
+
+            Spacer()
+
+            Divider()
+                .frame(maxWidth: 360)
+
+            Text(settings.t(.copyright))
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .padding(.top, 14)
+                .padding(.bottom, 24)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.horizontal, 24)
+    }
+}
+
+private struct AboutLink: View {
+    let title: String
+    let systemImage: String
+    let url: URL
+
+    var body: some View {
+        Link(destination: url) {
+            Label(title, systemImage: systemImage)
+                .frame(minWidth: 100)
+        }
+        .buttonStyle(.bordered)
     }
 }
 

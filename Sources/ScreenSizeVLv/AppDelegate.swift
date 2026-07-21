@@ -99,6 +99,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         preferencesItem.target = self
         menu.addItem(preferencesItem)
 
+        let aboutItem = NSMenuItem(
+            title: settings.t(.aboutScreenSize),
+            action: #selector(showAboutFromMenu),
+            keyEquivalent: ""
+        )
+        aboutItem.target = self
+        menu.addItem(aboutItem)
+
         menu.addItem(.separator())
 
         let quitItem = NSMenuItem(
@@ -124,14 +132,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         showPreferences()
     }
 
+    @objc private func showAboutFromMenu() {
+        showPreferences(tab: .about)
+    }
+
     @objc private func quit() {
         NSApp.terminate(nil)
     }
 
-    private func showPreferences() {
+    private func showPreferences(tab: PreferencesTab? = nil) {
         if preferencesWindowController == nil {
             preferencesWindowController = PreferencesWindowController(settings: settings)
         }
-        preferencesWindowController?.show()
+        preferencesWindowController?.show(tab: tab)
     }
 }

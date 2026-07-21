@@ -20,6 +20,7 @@ enum LocalizedKey {
     case appName
     case general
     case shortcuts
+    case about
     case application
     case appearance
     case accessibility
@@ -45,11 +46,18 @@ enum LocalizedKey {
     case widthShort
     case heightShort
     case preferences
+    case aboutScreenSize
     case quit
     case requestAccessibility
     case accessibilityReady
     case accessibilityMissing
     case notSet
+    case version
+    case createdBy
+    case githubProfile
+    case projectOnGitHub
+    case mitLicense
+    case copyright
 }
 
 extension SettingsStore {
@@ -80,6 +88,7 @@ extension SettingsStore {
         case .appName: "screen-size-vlv"
         case .general: "General"
         case .shortcuts: "Shortcuts"
+        case .about: "About"
         case .application: "Application"
         case .appearance: "Appearance"
         case .accessibility: "Accessibility"
@@ -105,11 +114,18 @@ extension SettingsStore {
         case .widthShort: "w"
         case .heightShort: "h"
         case .preferences: "Preferences..."
+        case .aboutScreenSize: "About screen-size-vlv"
         case .quit: "Quit screen-size-vlv"
         case .requestAccessibility: "Request Accessibility Access"
         case .accessibilityReady: "Accessibility access is enabled"
         case .accessibilityMissing: "Accessibility access is required"
         case .notSet: "Not set"
+        case .version: "Version"
+        case .createdBy: "Created by VLV"
+        case .githubProfile: "GitHub Profile"
+        case .projectOnGitHub: "Project on GitHub"
+        case .mitLicense: "MIT License"
+        case .copyright: "Copyright © 2026 VLV. Released under the MIT License."
         }
     }
 
@@ -118,6 +134,7 @@ extension SettingsStore {
         case .appName: "screen-size-vlv"
         case .general: "General"
         case .shortcuts: "Atajos"
+        case .about: "Acerca de"
         case .application: "Aplicación"
         case .appearance: "Apariencia"
         case .accessibility: "Accesibilidad"
@@ -143,11 +160,18 @@ extension SettingsStore {
         case .widthShort: "a"
         case .heightShort: "h"
         case .preferences: "Preferencias..."
+        case .aboutScreenSize: "Acerca de screen-size-vlv"
         case .quit: "Salir de screen-size-vlv"
         case .requestAccessibility: "Solicitar acceso de Accesibilidad"
         case .accessibilityReady: "El acceso de Accesibilidad está activo"
         case .accessibilityMissing: "Se requiere acceso de Accesibilidad"
         case .notSet: "Sin asignar"
+        case .version: "Versión"
+        case .createdBy: "Creado por VLV"
+        case .githubProfile: "Perfil de GitHub"
+        case .projectOnGitHub: "Proyecto en GitHub"
+        case .mitLicense: "Licencia MIT"
+        case .copyright: "Copyright © 2026 VLV. Publicado bajo la licencia MIT."
         }
     }
 }
