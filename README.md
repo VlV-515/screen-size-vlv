@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/VlV-515/screen-size-vlv/releases/tag/v1.0.0">Download v1.0.0</a> ·
+  <a href="https://sourceforge.net/projects/screen-size-vlv/">SourceForge</a> ·
   <a href="#install">Install</a> ·
   <a href="#shortcuts">Shortcuts</a> ·
   <a href="#what-it-does-not-do">Limits</a> ·
@@ -82,6 +83,10 @@ No account. No ads. No cloud. No tracking. Just faster window placement.
 6. Grant Accessibility access when the app requests it, then use a shortcut or the menu bar icon.
 
 > **Signing status:** v1.0.0 is ad-hoc signed for local distribution. It is not Developer ID signed or notarized by Apple, so Gatekeeper may warn on the first launch. Do not disable system-wide security settings; use Finder's **Open** confirmation for this app after checking that you downloaded it from the release above.
+
+### SourceForge mirror
+
+[screen-size-vlv on SourceForge](https://sourceforge.net/projects/screen-size-vlv/) is the secondary distribution channel. GitHub Releases remains the primary source for release notes and the matching source tag. When the v1.0.0 mirror files are available, download the same versioned ZIP and `.sha256` checksum there and follow the exact installation steps above.
 
 ### Build from source
 
@@ -193,7 +198,7 @@ GitHub Releases are the primary download channel. Each release uses semantic ver
 - release notes
 - the matching Git tag, such as `v1.0.0`
 
-SourceForge is not currently published for this project, so there is no mirror link to trust yet. If a mirror is created, it will contain the exact GitHub release ZIP and checksum—not a separate build.
+[SourceForge](https://sourceforge.net/projects/screen-size-vlv/) is the secondary mirror. It must contain the exact GitHub release ZIP and checksum—not a separate build. GitHub Releases remains the primary source for release notes and source tags.
 
 For maintainers, build the release artifacts with:
 

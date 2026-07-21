@@ -67,11 +67,11 @@ Verify the published release:
 gh release view v1.0.0 --json assets,url,publishedAt,tagName,name
 ```
 
-## Optional SourceForge mirror
+## SourceForge mirror
 
-There is no SourceForge project for screen-size-vlv at the time this document was written. Do not publish a README link until a project URL exists and has been checked.
+[screen-size-vlv on SourceForge](https://sourceforge.net/projects/screen-size-vlv/) is the secondary distribution channel. GitHub Releases remains the primary source for release notes and source tags.
 
-After the project is created, prepare the exact GitHub release payload:
+Prepare the exact GitHub release payload before uploading it:
 
 ```bash
 ./scripts/prepare-sourceforge-release.sh 1.0.0
