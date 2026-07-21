@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VlV-515/screen-size-vlv/releases/tag/v1.0.0">Download v1.0.0</a> ·
+  <a href="https://github.com/VlV-515/screen-size-vlv/releases/tag/v1.1.0">Download v1.1.0</a> ·
   <a href="https://sourceforge.net/projects/screen-size-vlv/">SourceForge</a> ·
   <a href="#install">Install</a> ·
   <a href="#shortcuts">Shortcuts</a> ·
@@ -21,7 +21,7 @@
 <p align="center">
   <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-555555?logo=apple&logoColor=white">
   <img alt="Swift 5.9+" src="https://img.shields.io/badge/Swift-5.9%2B-F05138?logo=swift&logoColor=white">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-0A84FF">
+  <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-0A84FF">
   <img alt="Native macOS app" src="https://img.shields.io/badge/SwiftUI%20%2B%20AppKit-native-0A84FF">
   <img alt="Price free" src="https://img.shields.io/badge/price-free-2EA44F">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-7C3AED">
@@ -63,6 +63,7 @@ No account. No ads. No cloud. No tracking. Just faster window placement.
 - **Per-display placement**: the target is calculated from the screen containing the frontmost window.
 - **Launch at login**: optionally let macOS start it when you sign in.
 - **English and Spanish (Mexico)**: switch the interface language from Preferences.
+- **About screen**: find the app version, MIT license, GitHub profile, and project repository in Preferences or the menu bar.
 - **Local preferences**: shortcut, language, appearance, and center-sizing choices stay on your Mac.
 - **Native by design**: Swift, SwiftUI, AppKit, Carbon global hotkeys, Accessibility APIs, and ServiceManagement—no Electron and no background account.
 
@@ -70,23 +71,23 @@ No account. No ads. No cloud. No tracking. Just faster window placement.
 
 ### Download the app
 
-1. Open the [screen-size-vlv 1.0.0 release](https://github.com/VlV-515/screen-size-vlv/releases/tag/v1.0.0).
-2. Download `screen-size-vlv-1.0.0-macos-unsigned.zip` and `screen-size-vlv-1.0.0-macos-unsigned.zip.sha256`.
+1. Open the [screen-size-vlv 1.1.0 release](https://github.com/VlV-515/screen-size-vlv/releases/tag/v1.1.0).
+2. Download `screen-size-vlv-1.1.0-macos-unsigned.zip` and `screen-size-vlv-1.1.0-macos-unsigned.zip.sha256`.
 3. Optional but recommended: verify the download from the folder that contains both files.
 
    ```bash
-   shasum -a 256 -c screen-size-vlv-1.0.0-macos-unsigned.zip.sha256
+   shasum -a 256 -c screen-size-vlv-1.1.0-macos-unsigned.zip.sha256
    ```
 
 4. Unzip the archive and move `screen-size-vlv.app` to `/Applications`.
 5. Control-click the app and choose **Open** on the first launch if macOS Gatekeeper asks for confirmation.
 6. Grant Accessibility access when the app requests it, then use a shortcut or the menu bar icon.
 
-> **Signing status:** v1.0.0 is ad-hoc signed for local distribution. It is not Developer ID signed or notarized by Apple, so Gatekeeper may warn on the first launch. Do not disable system-wide security settings; use Finder's **Open** confirmation for this app after checking that you downloaded it from the release above.
+> **Signing status:** v1.1.0 is ad-hoc signed for local distribution. It is not Developer ID signed or notarized by Apple, so Gatekeeper may warn on the first launch. Do not disable system-wide security settings; use Finder's **Open** confirmation for this app after checking that you downloaded it from the release above.
 
 ### SourceForge mirror
 
-[screen-size-vlv on SourceForge](https://sourceforge.net/projects/screen-size-vlv/) is the secondary distribution channel. GitHub Releases remains the primary source for release notes and the matching source tag. When the v1.0.0 mirror files are available, download the same versioned ZIP and `.sha256` checksum there and follow the exact installation steps above.
+[screen-size-vlv on SourceForge](https://sourceforge.net/projects/screen-size-vlv/) is the secondary distribution channel. GitHub Releases remains the primary source for release notes and the matching source tag. When the v1.1.0 mirror files are available, download the same versioned ZIP and `.sha256` checksum there and follow the exact installation steps above.
 
 ### Build from source
 
@@ -100,7 +101,7 @@ Requirements:
 git clone https://github.com/VlV-515/screen-size-vlv.git
 cd screen-size-vlv
 swift build
-./scripts/package-app.sh 1.0.0
+./scripts/package-app.sh 1.1.0
 ```
 
 The packaged app is written to `dist/screen-size-vlv.app`. Open it from Finder after packaging.
@@ -162,6 +163,12 @@ If a shortcut is cleared, that action remains available from the menu bar.
 - Set Center to resize absolutely or relative to the display.
 - Restore the original shortcut set in one click.
 
+### About
+
+- See the current app version and MIT license.
+- Open the VLV GitHub profile, the project repository, or the license directly.
+- Open it from **About screen-size-vlv** in the menu bar.
+
 ## Data, imports, and exports
 
 screen-size-vlv is local-first:
@@ -169,7 +176,7 @@ screen-size-vlv is local-first:
 - Preferences are stored locally with macOS user defaults.
 - The app does not require an account and does not upload your settings.
 - The app has no cloud sync, analytics, or remote configuration.
-- **There is no import, export, backup, or restore file format in v1.0.0.** Settings cannot currently be transferred between Macs through the app.
+- **There is no import, export, backup, or restore file format in v1.1.0.** Settings cannot currently be transferred between Macs through the app.
 
 Reinstalling the app normally does not by itself clear the local preference domain; deleting that macOS preference data resets the app's settings.
 
@@ -177,7 +184,7 @@ Reinstalling the app normally does not by itself clear the local preference doma
 
 This first release deliberately stays small. It is for fast placement of one frontmost window, not a complete desktop-orchestration suite.
 
-Not included in v1.0.0:
+Not included in v1.1.0:
 
 - Window quarters, thirds, custom grids, margins, gaps, or saved layouts.
 - Multi-window layout commands or window history / SnapBack.
@@ -196,21 +203,21 @@ GitHub Releases are the primary download channel. Each release uses semantic ver
 - a versioned macOS ZIP
 - a SHA-256 checksum file
 - release notes
-- the matching Git tag, such as `v1.0.0`
+- the matching Git tag, such as `v1.1.0`
 
 [SourceForge](https://sourceforge.net/projects/screen-size-vlv/) is the secondary mirror. It must contain the exact GitHub release ZIP and checksum—not a separate build. GitHub Releases remains the primary source for release notes and source tags.
 
 For maintainers, build the release artifacts with:
 
 ```bash
-./scripts/package-release.sh 1.0.0
+./scripts/package-release.sh 1.1.0
 ```
 
 This produces:
 
 ```text
-dist/screen-size-vlv-1.0.0-macos-unsigned.zip
-dist/screen-size-vlv-1.0.0-macos-unsigned.zip.sha256
+dist/screen-size-vlv-1.1.0-macos-unsigned.zip
+dist/screen-size-vlv-1.1.0-macos-unsigned.zip.sha256
 ```
 
 See [docs/release.md](docs/release.md) for the reproducible release workflow and signing policy.
@@ -221,7 +228,7 @@ The app is intentionally straightforward to inspect and build:
 
 ```bash
 swift build
-./scripts/package-app.sh 1.0.0
+./scripts/package-app.sh 1.1.0
 git diff --check
 ```
 
