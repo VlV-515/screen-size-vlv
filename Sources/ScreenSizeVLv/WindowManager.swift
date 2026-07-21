@@ -28,7 +28,7 @@ final class WindowManager {
         NSWorkspace.shared.notificationCenter.removeObserver(self)
     }
 
-    func perform(_ action: WindowAction) -> Result<CGRect, WindowManagerError> {
+    func perform(_ action: WindowAction, centerConfiguration: CenterConfiguration) -> Result<CGRect, WindowManagerError> {
         guard AccessibilityPermission.isTrusted else {
             AccessibilityPermission.request()
             return .failure(.accessibilityRequired)
@@ -48,7 +48,12 @@ final class WindowManager {
             return .failure(.cannotReadWindowFrame)
         }
 
-        let targetFrame = frame(for: action, in: screen.visibleFrame)
+        let targetFrame = frame(
+            for: action,
+            in: screen.visibleFrame,
+            currentFrame: currentFrame,
+            centerConfiguration: centerConfiguration
+        )
         guard set(frame: targetFrame, on: window) else {
             return .failure(.cannotMoveWindow)
         }
@@ -151,7 +156,12 @@ final class WindowManager {
         } ?? NSScreen.main
     }
 
-    private func frame(for action: WindowAction, in visibleFrame: CGRect) -> CGRect {
+    private func frame(
+        for action: WindowAction,
+        in visibleFrame: CGRect,
+        currentFrame: CGRect,
+        centerConfiguration: CenterConfiguration
+    ) -> CGRect {
         switch action {
         case .left:
             return CGRect(
@@ -168,16 +178,45 @@ final class WindowManager {
                 height: visibleFrame.height
             ).integral
         case .center:
-            let width = visibleFrame.width * 0.85
-            let height = visibleFrame.height * 0.90
+            let targetSize = centerSize(
+                currentSize: currentFrame.size,
+                visibleSize: visibleFrame.size,
+                configuration: centerConfiguration
+            )
             return CGRect(
-                x: visibleFrame.midX - width / 2,
-                y: visibleFrame.midY - height / 2,
-                width: width,
-                height: height
+                x: visibleFrame.midX - targetSize.width / 2,
+                y: visibleFrame.midY - targetSize.height / 2,
+                width: targetSize.width,
+                height: targetSize.height
             ).integral
         case .fullScreen:
             return visibleFrame.integral
+        }
+    }
+
+    private func centerSize(
+        currentSize: CGSize,
+        visibleSize: CGSize,
+        configuration: CenterConfiguration
+    ) -> CGSize {
+        guard configuration.resizesWindow else {
+            return CGSize(
+                width: min(currentSize.width, visibleSize.width),
+                height: min(currentSize.height, visibleSize.height)
+            )
+        }
+
+        switch configuration.mode {
+        case .absolute:
+            return CGSize(
+                width: min(configuration.absoluteWidth, visibleSize.width),
+                height: min(configuration.absoluteHeight, visibleSize.height)
+            )
+        case .relative:
+            return CGSize(
+                width: visibleSize.width * configuration.relativeWidthPercent / 100,
+                height: visibleSize.height * configuration.relativeHeightPercent / 100
+            )
         }
     }
 }

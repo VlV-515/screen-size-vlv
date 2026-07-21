@@ -39,6 +39,11 @@ enum LocalizedKey {
     case recording
     case clear
     case restoreDefaults
+    case andResizeTo
+    case absoluteSize
+    case relativeToScreenSize
+    case widthShort
+    case heightShort
     case preferences
     case quit
     case requestAccessibility
@@ -94,6 +99,11 @@ extension SettingsStore {
         case .recording: "Press shortcut"
         case .clear: "Clear"
         case .restoreDefaults: "Restore Defaults"
+        case .andResizeTo: "And Resize To..."
+        case .absoluteSize: "Absolute Size"
+        case .relativeToScreenSize: "Relative to Screen Size"
+        case .widthShort: "w"
+        case .heightShort: "h"
         case .preferences: "Preferences..."
         case .quit: "Quit screen-size-vlv"
         case .requestAccessibility: "Request Accessibility Access"
@@ -127,6 +137,11 @@ extension SettingsStore {
         case .recording: "Presiona el atajo"
         case .clear: "Limpiar"
         case .restoreDefaults: "Restaurar"
+        case .andResizeTo: "Y redimensionar a..."
+        case .absoluteSize: "Tamano absoluto"
+        case .relativeToScreenSize: "Relativo al tamano de pantalla"
+        case .widthShort: "a"
+        case .heightShort: "h"
         case .preferences: "Preferencias..."
         case .quit: "Salir de screen-size-vlv"
         case .requestAccessibility: "Solicitar acceso de Accesibilidad"

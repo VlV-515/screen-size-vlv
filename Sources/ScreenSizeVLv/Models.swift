@@ -47,6 +47,70 @@ struct KeyboardShortcut: Codable, Equatable {
     let modifiers: UInt32
 
     var displayText: String {
+        displayParts.joined()
+    }
+
+    var spacedDisplayText: String {
+        displayParts.joined(separator: " ")
+    }
+
+    var menuKeyEquivalent: String? {
+        switch keyCode {
+        case 0: "a"
+        case 1: "s"
+        case 2: "d"
+        case 3: "f"
+        case 4: "h"
+        case 5: "g"
+        case 6: "z"
+        case 7: "x"
+        case 8: "c"
+        case 9: "v"
+        case 11: "b"
+        case 12: "q"
+        case 13: "w"
+        case 14: "e"
+        case 15: "r"
+        case 16: "y"
+        case 17: "t"
+        case 31: "o"
+        case 32: "u"
+        case 34: "i"
+        case 35: "p"
+        case 37: "l"
+        case 38: "j"
+        case 40: "k"
+        case 45: "n"
+        case 46: "m"
+        case 49: " "
+        case 123: "\u{F702}"
+        case 124: "\u{F703}"
+        case 125: "\u{F701}"
+        case 126: "\u{F700}"
+        default: nil
+        }
+    }
+
+    var menuModifierFlags: NSEvent.ModifierFlags {
+        var flags: NSEvent.ModifierFlags = []
+
+        if modifiers & UInt32(controlKey) != 0 {
+            flags.insert(.control)
+        }
+        if modifiers & UInt32(optionKey) != 0 {
+            flags.insert(.option)
+        }
+        if modifiers & UInt32(shiftKey) != 0 {
+            flags.insert(.shift)
+        }
+        if modifiers & UInt32(cmdKey) != 0 {
+            flags.insert(.command)
+        }
+
+        return flags
+    }
+
+    private var displayParts: [String] {
         var parts: [String] = []
 
         if modifiers & UInt32(controlKey) != 0 {
@@ -63,7 +127,7 @@ struct KeyboardShortcut: Codable, Equatable {
         }
 
         parts.append(Self.keyName(for: keyCode))
-        return parts.joined()
+        return parts
     }
 
     static func from(event: NSEvent) -> KeyboardShortcut? {
@@ -131,6 +195,22 @@ struct KeyboardShortcut: Codable, Equatable {
         default: "#\(keyCode)"
         }
     }
+}
+
+enum CenterSizingMode: String, CaseIterable, Identifiable, Codable {
+    case absolute
+    case relative
+
+    var id: String { rawValue }
+}
+
+struct CenterConfiguration {
+    let resizesWindow: Bool
+    let mode: CenterSizingMode
+    let absoluteWidth: Double
+    let absoluteHeight: Double
+    let relativeWidthPercent: Double
+    let relativeHeightPercent: Double
 }
 
 enum WindowManagerError: Error {

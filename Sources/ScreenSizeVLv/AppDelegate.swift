@@ -47,7 +47,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func perform(_ action: WindowAction) {
-        switch windowManager.perform(action) {
+        switch windowManager.perform(action, centerConfiguration: settings.centerConfiguration) {
         case .success(let frame):
             overlayPresenter.show(action: action, screenFrame: frame)
         case .failure(let error):
@@ -78,21 +78,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 action: #selector(handleMenuAction(_:)),
                 keyEquivalent: ""
             )
+            if let shortcut = settings.shortcut(for: action),
+               let keyEquivalent = shortcut.menuKeyEquivalent {
+                item.keyEquivalent = keyEquivalent
+                item.keyEquivalentModifierMask = shortcut.menuModifierFlags
+            }
             item.target = self
             item.representedObject = action.rawValue
-            item.toolTip = settings.shortcut(for: action)?.displayText ?? settings.t(.notSet)
+            item.toolTip = settings.shortcut(for: action)?.spacedDisplayText ?? settings.t(.notSet)
             menu.addItem(item)
         }
 
         menu.addItem(.separator())
-
-        let accessibilityItem = NSMenuItem(
-            title: settings.t(.requestAccessibility),
-            action: #selector(requestAccessibility),
-            keyEquivalent: ""
-        )
-        accessibilityItem.target = self
-        menu.addItem(accessibilityItem)
 
         let preferencesItem = NSMenuItem(
             title: settings.t(.preferences),
@@ -121,10 +118,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         perform(action)
-    }
-
-    @objc private func requestAccessibility() {
-        AccessibilityPermission.request()
     }
 
     @objc private func showPreferencesFromMenu() {

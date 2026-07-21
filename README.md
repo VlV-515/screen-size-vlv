@@ -6,7 +6,7 @@ El alcance actual replica solo el uso necesario de SizeUp:
 
 - Mover ventana a la izquierda.
 - Mover ventana a la derecha.
-- Centrar ventana al 85% x 90% del area visible.
+- Centrar ventana con tamano configurable.
 - Usar pantalla completa dentro del area visible del monitor.
 - Configurar los atajos desde Preferencias.
 - Mostrar un overlay visual al ejecutar cada accion.

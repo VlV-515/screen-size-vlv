@@ -10,7 +10,7 @@ final class PreferencesWindowController: NSWindowController {
         let rootView = PreferencesView(settings: settings)
         let hostingView = NSHostingView(rootView: rootView)
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 560, height: 430),
+            contentRect: NSRect(x: 0, y: 0, width: 620, height: 720),
             styleMask: [.titled, .closable, .miniaturizable],
             backing: .buffered,
             defer: false
@@ -72,7 +72,7 @@ struct PreferencesView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .frame(width: 560, height: 430)
+        .frame(width: 620, height: 720)
         .background(KeyCaptureView(isActive: settings.recordingAction != nil) { event in
             settings.capture(event: event)
         })
@@ -137,7 +137,14 @@ private struct ShortcutsPane: View {
 
             VStack(spacing: 10) {
                 ForEach(WindowAction.allCases) { action in
-                    ShortcutRow(settings: settings, action: action)
+                    VStack(alignment: .leading, spacing: 8) {
+                        ShortcutRow(settings: settings, action: action)
+
+                        if action == .center {
+                            CenterSizingOptions(settings: settings)
+                                .padding(.leading, 157)
+                        }
+                    }
                 }
             }
 
@@ -154,6 +161,115 @@ private struct ShortcutsPane: View {
     }
 }
 
+private struct CenterSizingOptions: View {
+    @ObservedObject var settings: SettingsStore
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Toggle(settings.t(.andResizeTo), isOn: $settings.centerResizesWindow)
+
+            RadioNumberRow(
+                title: settings.t(.absoluteSize),
+                mode: .absolute,
+                selectedMode: $settings.centerSizingMode,
+                isEnabled: settings.centerResizesWindow,
+                width: $settings.centerAbsoluteWidth,
+                height: $settings.centerAbsoluteHeight,
+                widthRange: 240...10000,
+                heightRange: 160...10000,
+                widthSuffix: settings.t(.widthShort),
+                heightSuffix: settings.t(.heightShort),
+                showsPercent: false
+            )
+
+            RadioNumberRow(
+                title: settings.t(.relativeToScreenSize),
+                mode: .relative,
+                selectedMode: $settings.centerSizingMode,
+                isEnabled: settings.centerResizesWindow,
+                width: $settings.centerRelativeWidthPercent,
+                height: $settings.centerRelativeHeightPercent,
+                widthRange: 10...100,
+                heightRange: 10...100,
+                widthSuffix: settings.t(.widthShort),
+                heightSuffix: settings.t(.heightShort),
+                showsPercent: true
+            )
+        }
+    }
+}
+
+private struct RadioNumberRow: View {
+    let title: String
+    let mode: CenterSizingMode
+    @Binding var selectedMode: CenterSizingMode
+    let isEnabled: Bool
+    @Binding var width: Double
+    @Binding var height: Double
+    let widthRange: ClosedRange<Double>
+    let heightRange: ClosedRange<Double>
+    let widthSuffix: String
+    let heightSuffix: String
+    let showsPercent: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Button {
+                selectedMode = mode
+            } label: {
+                Image(systemName: selectedMode == mode ? "largecircle.fill.circle" : "circle")
+                    .foregroundStyle(selectedMode == mode ? .orange : .secondary)
+            }
+            .buttonStyle(.plain)
+            .disabled(!isEnabled)
+
+            Text(title)
+                .frame(width: 178, alignment: .leading)
+
+            NumberField(value: $width, range: widthRange)
+                .disabled(!isEnabled || selectedMode != mode)
+            Text(showsPercent ? "%" : widthSuffix)
+                .foregroundStyle(.secondary)
+                .frame(width: 14, alignment: .leading)
+
+            Text(widthSuffix)
+                .foregroundStyle(.secondary)
+                .opacity(showsPercent ? 1 : 0)
+
+            NumberField(value: $height, range: heightRange)
+                .disabled(!isEnabled || selectedMode != mode)
+            Text(showsPercent ? "%" : heightSuffix)
+                .foregroundStyle(.secondary)
+                .frame(width: 14, alignment: .leading)
+
+            Text(heightSuffix)
+                .foregroundStyle(.secondary)
+                .opacity(showsPercent ? 1 : 0)
+        }
+        .opacity(isEnabled ? 1 : 0.55)
+    }
+}
+
+private struct NumberField: View {
+    @Binding var value: Double
+    let range: ClosedRange<Double>
+
+    var body: some View {
+        TextField("", value: clampedValue, format: .number.precision(.fractionLength(0)))
+            .frame(width: 58)
+            .multilineTextAlignment(.trailing)
+            .textFieldStyle(.roundedBorder)
+    }
+
+    private var clampedValue: Binding<Double> {
+        Binding {
+            value
+        } set: { newValue in
+            value = min(max(newValue, range.lowerBound), range.upperBound)
+        }
+    }
+}
+
 private struct ShortcutRow: View {
     @ObservedObject var settings: SettingsStore
     let action: WindowAction
@@ -167,9 +283,10 @@ private struct ShortcutRow: View {
             Text(settings.title(for: action))
                 .frame(width: 145, alignment: .leading)
 
-            Text(settings.shortcut(for: action)?.displayText ?? settings.t(.notSet))
+            Text(settings.shortcut(for: action)?.spacedDisplayText ?? settings.t(.notSet))
                 .font(.system(.body, design: .monospaced))
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .kerning(3)
+                .frame(maxWidth: .infinity, alignment: .center)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
                 .background(
