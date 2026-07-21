@@ -1,1 +1,2 @@
-npm run lint
+swift build
+git diff --check
