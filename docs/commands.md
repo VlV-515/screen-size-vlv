@@ -29,7 +29,7 @@ Empaquetar app local:
 Flujo de prueba manual:
 
 ```sh
-swift build && ./scripts/package-app.sh && open /Users/vlv/Sites/SideProjects/screen-size-vlv/dist/screen-size-vlv.app
+swift build && ./scripts/package-app.sh && open '/Users/vlv/Sites/SideProjects/screen-size-vlv/dist/Screen size vlv.app'
 ```
 
 Validacion final antes de commit:
@@ -37,12 +37,12 @@ Validacion final antes de commit:
 ```sh
 swift build
 ./scripts/package-app.sh
-codesign --verify --deep --strict dist/screen-size-vlv.app
+codesign --verify --deep --strict 'dist/Screen size vlv.app'
 git diff --check
 ```
 
 Notas:
 
-- `open .../dist/screen-size-vlv.app` lanza GUI y puede pedir permisos de Accesibilidad.
+- `open '.../dist/Screen size vlv.app'` lanza GUI y puede pedir permisos de Accesibilidad.
 - El bundle empaquetado usa firma ad-hoc; sirve para pruebas locales, no para distribucion publica final.
 - Si Swift falla por cache de `~/.cache/clang` o `~/Library/Caches/org.swift.swiftpm`, reintenta solo el build con permisos elevados del entorno.

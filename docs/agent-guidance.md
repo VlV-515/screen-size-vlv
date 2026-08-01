@@ -23,4 +23,4 @@ Este repositorio usa una capa de documentacion para agentes alrededor de una app
 - `.codex/agents/` contiene roles sugeridos para trabajo delegado o revisiones.
 - `docs/` contiene documentacion humana que tambien sirve como contexto para agentes.
 
-Antes de editar codigo, revisa `AGENTS.md`, `docs/architecture.md`, `docs/commands.md` y la skill local de desarrollo de `screen-size-vlv`.
+Antes de editar codigo, revisa `AGENTS.md`, `docs/architecture.md`, `docs/commands.md` y la skill local de desarrollo de Screen size vlv.

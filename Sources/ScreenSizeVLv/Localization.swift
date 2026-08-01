@@ -85,7 +85,7 @@ extension SettingsStore {
 
     private func englishText(_ key: LocalizedKey) -> String {
         switch key {
-        case .appName: "screen-size-vlv"
+        case .appName: "Screen size vlv"
         case .general: "General"
         case .shortcuts: "Shortcuts"
         case .about: "About"
@@ -93,9 +93,9 @@ extension SettingsStore {
         case .appearance: "Appearance"
         case .accessibility: "Accessibility"
         case .language: "Language"
-        case .launchAtLogin: "Start screen-size-vlv automatically at login"
+        case .launchAtLogin: "Start Screen size vlv automatically at login"
         case .showPreferencesOnLaunch: "Show preferences on launch"
-        case .showMenuBarIcon: "Show screen-size-vlv in menu bar"
+        case .showMenuBarIcon: "Show Screen size vlv in menu bar"
         case .showTooltips: "Show tooltips in preferences"
         case .showOverlay: "Show visual action overlay"
         case .shortcutsEnabled: "Enable shortcuts"
@@ -114,8 +114,8 @@ extension SettingsStore {
         case .widthShort: "w"
         case .heightShort: "h"
         case .preferences: "Preferences..."
-        case .aboutScreenSize: "About screen-size-vlv"
-        case .quit: "Quit screen-size-vlv"
+        case .aboutScreenSize: "About Screen size vlv"
+        case .quit: "Quit Screen size vlv"
         case .requestAccessibility: "Request Accessibility Access"
         case .accessibilityReady: "Accessibility access is enabled"
         case .accessibilityMissing: "Accessibility access is required"
@@ -131,7 +131,7 @@ extension SettingsStore {
 
     private func spanishText(_ key: LocalizedKey) -> String {
         switch key {
-        case .appName: "screen-size-vlv"
+        case .appName: "Screen size vlv"
         case .general: "General"
         case .shortcuts: "Atajos"
         case .about: "Acerca de"
@@ -139,9 +139,9 @@ extension SettingsStore {
         case .appearance: "Apariencia"
         case .accessibility: "Accesibilidad"
         case .language: "Idioma"
-        case .launchAtLogin: "Iniciar screen-size-vlv automáticamente al entrar"
+        case .launchAtLogin: "Iniciar Screen size vlv automáticamente al entrar"
         case .showPreferencesOnLaunch: "Mostrar preferencias al abrir"
-        case .showMenuBarIcon: "Mostrar screen-size-vlv en la barra de menú"
+        case .showMenuBarIcon: "Mostrar Screen size vlv en la barra de menú"
         case .showTooltips: "Mostrar ayudas en preferencias"
         case .showOverlay: "Mostrar aviso visual de la acción"
         case .shortcutsEnabled: "Activar atajos"
@@ -160,8 +160,8 @@ extension SettingsStore {
         case .widthShort: "a"
         case .heightShort: "h"
         case .preferences: "Preferencias..."
-        case .aboutScreenSize: "Acerca de screen-size-vlv"
-        case .quit: "Salir de screen-size-vlv"
+        case .aboutScreenSize: "Acerca de Screen size vlv"
+        case .quit: "Salir de Screen size vlv"
         case .requestAccessibility: "Solicitar acceso de Accesibilidad"
         case .accessibilityReady: "El acceso de Accesibilidad está activo"
         case .accessibilityMissing: "Se requiere acceso de Accesibilidad"

@@ -99,7 +99,7 @@ private struct AboutPane: View {
     private let licenseURL = URL(string: "https://github.com/VlV-515/screen-size-vlv/blob/main/LICENSE")!
 
     private var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.1.0"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.2.0"
     }
 
     var body: some View {

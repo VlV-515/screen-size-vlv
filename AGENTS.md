@@ -1,7 +1,7 @@
 <!-- code-kit-vlv:start -->
 # Instrucciones Para Agentes
 
-Proyecto: screen-size-vlv
+Proyecto: Screen size vlv
 
 Comportamiento predeterminado:
 
@@ -20,7 +20,7 @@ Validación:
 
 ## Contexto Del Proyecto
 
-`screen-size-vlv` es una app nativa de macOS para acomodar la ventana frontal con atajos globales. El alcance actual es deliberadamente pequeno: izquierda, derecha, centro y pantalla completa, preferencias generales, selector de idioma y overlay visual.
+Screen size vlv es una app nativa de macOS para acomodar la ventana frontal con atajos globales. El alcance actual es deliberadamente pequeno: izquierda, derecha, centro y pantalla completa, preferencias generales, selector de idioma y overlay visual.
 
 Puntos clave para agentes:
 

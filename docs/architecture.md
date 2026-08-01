@@ -1,6 +1,6 @@
 # Arquitectura
 
-`screen-size-vlv` es una app macOS SwiftPM con politica de menu-bar (`LSUIElement`) y UI de preferencias en SwiftUI.
+Screen size vlv es una app macOS SwiftPM con politica de menu-bar (`LSUIElement`) y UI de preferencias en SwiftUI.
 
 ## Componentes
 

@@ -7,10 +7,11 @@ if [[ -z "$VERSION" ]]; then
   exit 64
 fi
 
-APP_NAME="screen-size-vlv"
+ARCHIVE_NAME_PREFIX="screen-size-vlv"
+APP_DISPLAY_NAME="Screen size vlv"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIST_DIR="$ROOT_DIR/dist"
-ARCHIVE_NAME="$APP_NAME-$VERSION-macos-unsigned.zip"
+ARCHIVE_NAME="$ARCHIVE_NAME_PREFIX-$VERSION-macos-unsigned.zip"
 ARCHIVE_PATH="$DIST_DIR/$ARCHIVE_NAME"
 
 "$ROOT_DIR/scripts/package-app.sh" "$VERSION"
@@ -18,7 +19,7 @@ ARCHIVE_PATH="$DIST_DIR/$ARCHIVE_NAME"
 rm -f "$ARCHIVE_PATH" "$ARCHIVE_PATH.sha256"
 (
   cd "$DIST_DIR"
-  /usr/bin/ditto -c -k --sequesterRsrc --keepParent "$APP_NAME.app" "$ARCHIVE_NAME"
+  /usr/bin/ditto -c -k --sequesterRsrc --keepParent "$APP_DISPLAY_NAME.app" "$ARCHIVE_NAME"
   shasum -a 256 "$ARCHIVE_NAME" > "$ARCHIVE_NAME.sha256"
 )
 
