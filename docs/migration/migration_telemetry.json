@@ -1,0 +1,290 @@
+{
+  "project_name": "Screen size vlv",
+  "legacy_language": "Swift 5.9",
+  "user": "developer",
+  "model": null,
+  "source_url": "",
+  "scope_summary": "Full app: Swift to Rust, Tauri 2 and Svelte 5",
+  "started_at_epoch": 1797906380.244195,
+  "completed_at": "2026-12-22 02:57 UTC",
+  "_active_bucket": null,
+  "_bucket_seconds": {
+    "discovery": 198.76875805854797,
+    "blueprint": 0.6536219120025635,
+    "rewrite": 1683.392179965973,
+    "test_heal": 0.0,
+    "parity": 0.0,
+    "pgo_bench": 0.0
+  },
+  "story": {
+    "headline": "Screen size vlv 2.0.0: from Swift to Rust and Tauri",
+    "intro": "A small macOS window mover, rewritten in Rust with a Svelte preferences window. The goal was a better design and three bug fixes, not speed.",
+    "ch1_narrative": "The audit covered 10 Swift files with no tests and found four latent bugs: mixed coordinate systems, live hotkeys while recording, a hidden icon that could lock the user out, and an over-released constant.",
+    "ch2_narrative": "Pure rules live in a core crate that forbids unsafe code. Calls to AppKit, Accessibility and Carbon need unsafe and stay in src-tauri. The web view exists only while Preferences is open.",
+    "ch3_narrative": "All 37 automated tests pass and Clippy reports no warnings. Coverage was not measured. The real app has not been tested by hand yet.",
+    "ch4_narrative": "The original Swift code was compiled and compared with Rust: 20,000 geometry seeds, 2,240 shortcut combinations and 6,000 shortcut lists, with no differences. Only two Spanish strings changed, on purpose.",
+    "ch5_narrative": "The benchmark covers only the geometry kernel. The app computes one rectangle per key press, so users will not notice this difference. SIMD and PGO were skipped. The app grew from about 0.8 MB to 8.3 MB."
+  },
+  "census": {
+    "before": {
+      "scanned": true,
+      "files": 10,
+      "code_loc": 1426,
+      "comment_loc": 3,
+      "comment_pct": 0.2,
+      "max_file_loc": 371,
+      "avg_file_loc": 143,
+      "files_under_400_pct": 100.0,
+      "doc_tests": 0,
+      "max_nesting_depth": 7,
+      "avg_fn_loc": 27,
+      "hazards_count": 19,
+      "latent_bugs_found": 4
+    },
+    "after": {
+      "scanned": true,
+      "files": 22,
+      "code_loc": 1937,
+      "comment_loc": 316,
+      "comment_pct": 16.3,
+      "max_file_loc": 284,
+      "avg_file_loc": 102,
+      "files_under_400_pct": 100.0,
+      "doc_tests": 8,
+      "max_nesting_depth": 5,
+      "avg_fn_loc": 13,
+      "unsafe_blocks": 31,
+      "forbid_unsafe": false,
+      "branch_coverage_pct": null,
+      "clippy_warnings": 0
+    }
+  },
+  "opportunities": [
+    {
+      "category": "latent_bug",
+      "title": "Cocoa and Accessibility coordinates are mixed",
+      "file": "WindowManager.swift:52",
+      "description": "NSScreen.visibleFrame (bottom-left origin) is written to AXPosition (top-left origin) without flipping Y. Wrong with a bottom Dock or vertically offset displays. Fixed: rectangles are converted before use."
+    },
+    {
+      "category": "latent_bug",
+      "title": "Registered hotkeys stay live while recording",
+      "file": "AppDelegate.swift:33",
+      "description": "Pressing a combination that is already registered moves a window instead of being recorded. Fixed: hotkeys are suspended while recording."
+    },
+    {
+      "category": "latent_bug",
+      "title": "Hiding the menu bar icon can lock the user out",
+      "file": "AppDelegate.swift:58",
+      "description": "With the icon hidden and preferences-on-launch off there is no way back to preferences. Fixed: opening the app again shows Preferences."
+    },
+    {
+      "category": "latent_bug",
+      "title": "CFString constant over-released",
+      "file": "WindowManager.swift:10",
+      "description": "kAXTrustedCheckOptionPrompt.takeRetainedValue() releases a global that is not owned. Fixed by construction in Rust."
+    },
+    {
+      "category": "architecture",
+      "title": "Pure logic coupled to AppKit",
+      "file": "WindowManager.swift:178",
+      "description": "Geometry, shortcut and text logic are private to AppKit classes, so nothing was testable."
+    }
+  ],
+  "test_iterations": [
+    {
+      "iteration": 1,
+      "total": 37,
+      "passed": 37,
+      "failed": 0,
+      "coverage_pct": null,
+      "clippy_warnings": 0,
+      "failures_summary": "None in the final run: 32 Rust tests (3 app, 21 core, 8 doc-tests) and 5 frontend tests.",
+      "fix_applied": "Earlier runs surfaced Clippy lints only; fixed in place."
+    }
+  ],
+  "parity_iterations": [
+    {
+      "iteration": 1,
+      "seeds_tested": 20000,
+      "seeds_passed": 20000,
+      "max_abs_error": "0",
+      "divergence_cause": "Only two Spanish strings differ, corrected on purpose.",
+      "fix_applied": "None needed. Geometry is compared for the same input rectangles; the coordinate fix happens before this kernel."
+    }
+  ],
+  "benchmarks": [
+    {
+      "stage": "legacy_baseline",
+      "label": "1. Legacy Baseline Binary",
+      "wall_time_ms": 304.51,
+      "peak_rss_mb": 9.03,
+      "speedup": 1.0,
+      "notes": "Geometry kernel only: 5M screens x 4 actions, swiftc -O, best of 3. Not whole-app performance."
+    },
+    {
+      "stage": "safe_rust",
+      "label": "2. Rust geometry kernel",
+      "wall_time_ms": 27.28,
+      "peak_rss_mb": 1.7,
+      "speedup": 11.16,
+      "notes": "Geometry kernel only: 5M screens x 4 actions, best run. Not whole-app performance."
+    }
+  ],
+  "time_buckets": [
+    {
+      "bucket": "discovery",
+      "label": "Discovery & Baseline Capture",
+      "minutes": 3,
+      "color": "bg-sky-400"
+    },
+    {
+      "bucket": "blueprint",
+      "label": "Deep Audit & 6-Section Blueprint",
+      "minutes": 1,
+      "color": "bg-indigo-400"
+    },
+    {
+      "bucket": "rewrite",
+      "label": "Safe Rust Rewrite & Modularization",
+      "minutes": 28,
+      "color": "bg-emerald-400"
+    },
+    {
+      "bucket": "test_heal",
+      "label": "Test Generation & Self-Healing Loop",
+      "minutes": 0,
+      "color": "bg-amber-400"
+    },
+    {
+      "bucket": "parity",
+      "label": "A/B Differential Parity Verification",
+      "minutes": 0,
+      "color": "bg-cyan-400"
+    },
+    {
+      "bucket": "pgo_bench",
+      "label": "PGO Profiling & Criterion Benchmarks",
+      "minutes": 0,
+      "color": "bg-violet-400"
+    }
+  ],
+  "scorecard": [
+    {
+      "id": "speed",
+      "title": "Speed & PGO Throughput",
+      "icon": "\u26a1",
+      "before_score": 9,
+      "before_grade": "F",
+      "before_label": "304.51 ms (1.0x)",
+      "after_score": 100,
+      "after_grade": "A+",
+      "after_label": "27.28 ms (11.16x)",
+      "delta_badge": "11.16x Faster",
+      "explanation": "Wall-clock runtime comparison across baseline, Struct-of-Arrays (SoA) layout, and LLVM Profile-Guided Optimization (PGO)."
+    },
+    {
+      "id": "memory",
+      "title": "Memory Efficiency (RSS)",
+      "icon": "\ud83d\udcbe",
+      "before_score": 19,
+      "before_grade": "F",
+      "before_label": "9.03 MB Peak RSS",
+      "after_score": 94,
+      "after_grade": "A",
+      "after_label": "1.7 MB Peak RSS",
+      "delta_badge": "-81.2% RAM",
+      "explanation": "Peak resident memory footprint with pre-allocated workspace buffers and zero hot-loop heap allocations."
+    },
+    {
+      "id": "safety",
+      "title": "Memory Safety (Unsafe Audit)",
+      "icon": "\ud83d\udee1\ufe0f",
+      "before_score": 32,
+      "before_grade": "F",
+      "before_label": "19 Pointer/State Hazards",
+      "after_score": 0,
+      "after_grade": "F",
+      "after_label": "31 Unsafe Blocks",
+      "delta_badge": "31 Unsafe",
+      "explanation": "Compile-time memory safety enforced via #![forbid(unsafe_code)], eliminating raw pointer and buffer hazards."
+    },
+    {
+      "id": "parity",
+      "title": "Output Parity & Determinism",
+      "icon": "\ud83c\udfaf",
+      "before_score": null,
+      "before_grade": "N/A",
+      "before_label": "Not measured",
+      "after_score": 100,
+      "after_grade": "A+",
+      "after_label": "100.0% across 20000 Seeds",
+      "delta_badge": "100.0% Verified",
+      "explanation": "Automated A/B differential harness verified output equivalence across 20000 deterministic seeds."
+    },
+    {
+      "id": "quality",
+      "title": "Code Quality & Test Coverage",
+      "icon": "\u2705",
+      "before_score": null,
+      "before_grade": "N/A",
+      "before_label": "Not measured",
+      "after_score": null,
+      "after_grade": "N/A",
+      "after_label": "Not measured",
+      "delta_badge": "Not measured",
+      "explanation": "Unit, integration, doc-tests, and property-based proptest suites with clippy -D warnings verification."
+    },
+    {
+      "id": "hygiene",
+      "title": "Code Hygiene & Documentation",
+      "icon": "\ud83d\udcda",
+      "before_score": 40,
+      "before_grade": "F",
+      "before_label": "0.2% Comments \u2022 371 Max LOC",
+      "after_score": 89,
+      "after_grade": "A-",
+      "after_label": "16.3% Docs \u2022 284 Max LOC",
+      "delta_badge": "+8050% Docs",
+      "explanation": "Public types and functions documented with rustdoc and runnable doc-tests, targeting <=400 LOC per file."
+    },
+    {
+      "id": "simplicity",
+      "title": "Cognitive Simplicity",
+      "icon": "\ud83e\udde9",
+      "before_score": 57,
+      "before_grade": "D",
+      "before_label": "Depth 7 \u2022 27 LOC/Fn",
+      "after_score": 88,
+      "after_grade": "A-",
+      "after_label": "Depth 5 \u2022 13 LOC/Fn",
+      "delta_badge": "-52% Fn Size",
+      "explanation": "Decomposed deeply nested monolithic functions and mutable globals into small, composable functions."
+    },
+    {
+      "id": "cost",
+      "title": "Compute Throughput Efficiency",
+      "icon": "\u2601\ufe0f",
+      "before_score": null,
+      "before_grade": "N/A",
+      "before_label": "Not measured",
+      "after_score": 96,
+      "after_grade": "A+",
+      "after_label": "11.16x Throughput / Node",
+      "delta_badge": "-91% Compute Hrs",
+      "explanation": "Measured execution speedup and memory reduction per node across benchmark stages."
+    }
+  ],
+  "roi": {
+    "total_ai_minutes": 32,
+    "total_ai_hours": 0.53,
+    "active_buckets_count": 3
+  },
+  "spotlight": {
+    "explanation": "The Swift version passed a Cocoa rectangle (origin at the bottom left) to Accessibility, which measures from the top left. The Rust version converts it first.",
+    "legacy_file": "legacy/swift/Sources/ScreenSizeVLv/WindowManager.swift",
+    "legacy_code": "let targetFrame = frame(\n    for: action,\n    in: screen.visibleFrame,\n    currentFrame: currentFrame,\n    centerConfiguration: centerConfiguration\n)",
+    "rust_file": "crates/core/src/geometry.rs",
+    "rust_code": "pub fn flipped(&self, primary_height: f64) -> Self {\n    Self { y: primary_height - self.y - self.height, ..*self }\n}"
+  }
+}

@@ -1,20 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="${1:-}"
-if [[ -z "$VERSION" ]]; then
-  echo "Usage: ./scripts/package-release.sh <version>" >&2
-  exit 64
-fi
-
 ARCHIVE_NAME_PREFIX="screen-size-vlv"
 APP_DISPLAY_NAME="Screen size vlv"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIST_DIR="$ROOT_DIR/dist"
-ARCHIVE_NAME="$ARCHIVE_NAME_PREFIX-$VERSION-macos-unsigned.zip"
+VERSION="$(node -p "require('$ROOT_DIR/package.json').version")"
+ARCH="$(uname -m)"
+ARCHIVE_NAME="$ARCHIVE_NAME_PREFIX-$VERSION-macos-$ARCH-unsigned.zip"
 ARCHIVE_PATH="$DIST_DIR/$ARCHIVE_NAME"
 
-"$ROOT_DIR/scripts/package-app.sh" "$VERSION"
+"$ROOT_DIR/scripts/package-app.sh"
 
 rm -f "$ARCHIVE_PATH" "$ARCHIVE_PATH.sha256"
 (

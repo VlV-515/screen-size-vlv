@@ -13,19 +13,25 @@ Comportamiento predeterminado:
 
 Validación:
 
-- `swift build`
+- `npm run check`
+- `npm test`
+- `cargo test --workspace`
+- `cargo clippy --workspace --all-targets -- -D warnings`
 - `./scripts/package-app.sh`
 - `git diff --check`
 <!-- code-kit-vlv:end -->
 
 ## Contexto Del Proyecto
 
-Screen size vlv es una app nativa de macOS para acomodar la ventana frontal con atajos globales. El alcance actual es deliberadamente pequeno: izquierda, derecha, centro y pantalla completa, preferencias generales, selector de idioma y overlay visual.
+Screen size vlv es una app de macOS en Rust, Tauri 2 y Svelte 5 para acomodar la ventana frontal con atajos globales. El alcance actual es deliberadamente pequeno: izquierda, derecha, centro y pantalla completa, preferencias generales, selector de idioma y overlay visual.
 
 Puntos clave para agentes:
 
-- La app usa SwiftPM, SwiftUI, AppKit, Carbon hotkeys, Accessibility APIs y ServiceManagement.
-- Los permisos de Accesibilidad se prueban con el bundle `.app`, no solo con el binario de SwiftPM.
+- `crates/core` contiene las reglas, sin `unsafe`. `src-tauri` llama a AppKit, Carbon, Accessibility y ServiceManagement. `src` es la ventana de preferencias.
+- `legacy/swift` conserva la versión 1.2.0. No se modifica.
+- La paleta Ayu vive en `src/app.css` y es la misma de Nexus. El overlay nativo repite esos valores en `src-tauri/src/overlay.rs`.
+- Las preferencias conservan las claves y formatos de la versión Swift.
+- Los permisos de Accesibilidad se prueban con el bundle `.app`, no con `tauri dev`.
 - Mantén fuera del alcance margins, partitions, spaces, quarters, SnapBack y configuraciones avanzadas hasta que el usuario lo pida.
 - El idioma por defecto de la app es ingles; la UI permite cambiar a Espanol (Mexico).
 - No abras la app con `open` salvo que el usuario lo pida o apruebe, porque lanza GUI.

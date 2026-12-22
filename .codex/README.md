@@ -12,16 +12,17 @@ Entrada rapida para trabajar en `screen-size-vlv`.
 ## Validacion
 
 ```sh
-swift build
+npm run check && npm test
+cargo test --workspace
 ./scripts/package-app.sh
-codesign --verify --deep --strict dist/screen-size-vlv.app
+codesign --verify --deep --strict 'dist/Screen size vlv.app'
 git diff --check
 ```
 
 Para probar atajos reales se necesita abrir el bundle y conceder Accesibilidad:
 
 ```sh
-open /Users/vlv/Sites/SideProjects/screen-size-vlv/dist/screen-size-vlv.app
+open 'dist/Screen size vlv.app'
 ```
 
 No ejecutes `open` sin solicitud o aprobacion explicita del usuario.

@@ -14,7 +14,7 @@ UI/UX Pro: habilitado con poda según stack
 
 ## Estructura Recomendada
 
-Este repositorio usa una capa de documentacion para agentes alrededor de una app SwiftPM:
+Este repositorio usa una capa de documentacion para agentes alrededor de una app Rust con Tauri:
 
 - `AGENTS.md` es la entrada principal.
 - `.codex/project-brief.md` resume el proyecto.

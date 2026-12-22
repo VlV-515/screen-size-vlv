@@ -12,37 +12,41 @@ Comandos comunes:
 - `git diff --check`
 <!-- code-kit-vlv:end -->
 
-## Desarrollo Swift
+## Desarrollo
 
-Compilar en modo debug:
+Instalar dependencias (requiere Rust y Node.js 22 o posterior):
 
 ```sh
-swift build
+npm ci
 ```
 
-Empaquetar app local:
+Revisar la interfaz en un navegador, con datos ficticios:
 
 ```sh
+npm run dev
+```
+
+Validación final antes de commit:
+
+```sh
+npm run check
+npm test
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
 ./scripts/package-app.sh
-```
-
-Flujo de prueba manual:
-
-```sh
-swift build && ./scripts/package-app.sh && open '/Users/vlv/Sites/SideProjects/screen-size-vlv/dist/Screen size vlv.app'
-```
-
-Validacion final antes de commit:
-
-```sh
-swift build
-./scripts/package-app.sh
-codesign --verify --deep --strict 'dist/Screen size vlv.app'
 git diff --check
+```
+
+Después de cambiar textos en `crates/core/src/localization.rs`:
+
+```sh
+cargo run -p ssvl-core --example texts > src/lib/texts.json
 ```
 
 Notas:
 
-- `open '.../dist/Screen size vlv.app'` lanza GUI y puede pedir permisos de Accesibilidad.
-- El bundle empaquetado usa firma ad-hoc; sirve para pruebas locales, no para distribucion publica final.
-- Si Swift falla por cache de `~/.cache/clang` o `~/Library/Caches/org.swift.swiftpm`, reintenta solo el build con permisos elevados del entorno.
+- `open 'dist/Screen size vlv.app'` lanza GUI y puede pedir permisos de Accesibilidad.
+- El bundle usa firma ad-hoc; sirve para pruebas locales, no para distribución pública final.
+- La versión vive en `package.json`; `Cargo.toml` debe coincidir.
+- El bloque generado de arriba aún menciona `swift build`, que ya solo aplica en `legacy/swift`.
+- Los íconos salen de `Support/AppIcon.svg` y `Support/TrayIcon.svg`. Después de editarlos: `python3 scripts/generate-app-icon.py`.

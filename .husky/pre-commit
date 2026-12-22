@@ -1,2 +1,4 @@
-swift build
+npm run check
+npm test
+cargo test --workspace
 git diff --check
