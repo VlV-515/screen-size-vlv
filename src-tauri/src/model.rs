@@ -1,13 +1,11 @@
-//! The state shared by the menu bar, the hotkeys and the interface.
+//! The state behind the interface.
 
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use ssvl_core::{Settings, Toggle, WindowAction};
+use ssvl_macos::{login_item, store::Store};
 
-use crate::login_item;
-use crate::store::Store;
-
-/// Settings plus what is only known while the app runs.
+/// Settings plus what is only known while the window is open.
 pub struct Model(Mutex<Inner>);
 
 struct Inner {

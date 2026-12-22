@@ -190,7 +190,7 @@ thread_local! {
 pub fn show(visible: Rect, art: Art, title: &str, theme: Theme) {
     let Some(mtm) = MainThreadMarker::new() else { return };
     let (x, y) = (visible.mid_x() - WIDTH / 2.0, visible.mid_y() - HEIGHT / 2.0);
-    let frame = crate::screens::to_cocoa(Rect::new(x, y, WIDTH, HEIGHT), mtm);
+    let frame = ssvl_macos::screens::to_cocoa(Rect::new(x, y, WIDTH, HEIGHT), mtm);
     let view = OverlayView::new(mtm, Ivars { art, title: title.to_owned(), theme });
     let panel = panel(mtm, frame);
     panel.setContentView(Some(&view));

@@ -12,7 +12,7 @@ APP_SVG = SUPPORT / "AppIcon.svg"
 APP_PNG = SUPPORT / "AppIcon.png"
 APP_ICNS = SUPPORT / "AppIcon.icns"
 TRAY_SVG = SUPPORT / "TrayIcon.svg"
-TRAY_PNG = ROOT / "src-tauri" / "icons" / "tray.png"
+TRAY_PNG = ROOT / "crates" / "agent" / "tray.png"
 
 
 def run(*command: object) -> None:

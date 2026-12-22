@@ -1,6 +1,6 @@
-//! The preferences window. It exists only while it is open, to keep the background app light.
+//! The window itself.
 
-use ssvl_core::{text, Settings, Text, Theme};
+use ssvl_core::{text, Pane, Settings, Text, Theme};
 use tauri::menu::{Menu, MenuBuilder, SubmenuBuilder};
 use tauri::utils::config::Color;
 use tauri::{
@@ -12,13 +12,6 @@ use crate::recorder;
 
 const LABEL: &str = "preferences";
 
-/// A section of the window that can be opened from outside.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Pane {
-    General,
-    About,
-}
-
 /// Opens the window, or brings it to the front.
 pub fn show(app: &AppHandle, pane: Pane) {
     if let Err(error) = try_show(app, pane) {
@@ -29,14 +22,14 @@ pub fn show(app: &AppHandle, pane: Pane) {
 fn try_show(app: &AppHandle, pane: Pane) -> tauri::Result<()> {
     if let Some(window) = app.get_webview_window(LABEL) {
         if pane == Pane::About {
-            window.emit("pane", "about")?;
+            window.emit("pane", pane.raw_value())?;
         }
         window.unminimize()?;
         window.show()?;
         return window.set_focus();
     }
     let settings = app.state::<Model>().settings();
-    let page = if pane == Pane::About { "index.html#about" } else { "index.html" };
+    let page = format!("index.html#{}", pane.raw_value());
     let window = WebviewWindowBuilder::new(app, LABEL, WebviewUrl::App(page.into()))
         .title(title(&settings))
         .inner_size(800.0, 690.0)

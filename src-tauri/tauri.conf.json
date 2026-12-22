@@ -1,13 +1,13 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Screen size vlv",
-  "mainBinaryName": "screen-size-vlv",
+  "mainBinaryName": "preferences",
   "version": "../package.json",
   "identifier": "com.vlv.screen-size-vlv",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://127.0.0.1:1430",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": "npm run build && cargo build --release --package screen-size-vlv",
     "frontendDist": "../build"
   },
   "app": {
@@ -23,6 +23,9 @@
     "category": "Utility",
     "copyright": "Copyright © 2026 VLV. Released under the MIT License.",
     "icon": ["../Support/AppIcon.icns", "../Support/AppIcon.png"],
-    "macOS": { "minimumSystemVersion": "13.0" }
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "files": { "MacOS/screen-size-vlv": "../target/release/screen-size-vlv" }
+    }
   }
 }

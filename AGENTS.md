@@ -27,9 +27,9 @@ Screen size vlv es una app de macOS en Rust, Tauri 2 y Svelte 5 para acomodar la
 
 Puntos clave para agentes:
 
-- `crates/core` contiene las reglas, sin `unsafe`. `src-tauri` llama a AppKit, Carbon, Accessibility y ServiceManagement. `src` es la ventana de preferencias.
+- `crates/core` contiene las reglas, sin `unsafe`. `crates/agent` es el proceso de fondo: atajos, ventanas, overlay y barra de menú, sin Tauri. `crates/macos` tiene lo que comparten los dos procesos. `src-tauri` y `src` son la ventana de preferencias, que termina al cerrarse.
 - `legacy/swift` conserva la versión 1.2.0. No se modifica.
-- La paleta Ayu vive en `src/app.css` y es la misma de Nexus. El overlay nativo repite esos valores en `src-tauri/src/overlay.rs`.
+- La paleta Ayu vive en `src/app.css` y es la misma de Nexus. El overlay nativo repite esos valores en `crates/agent/src/overlay.rs`.
 - Las preferencias conservan las claves y formatos de la versión Swift.
 - Los permisos de Accesibilidad se prueban con el bundle `.app`, no con `tauri dev`.
 - Mantén fuera del alcance margins, partitions, spaces, quarters, SnapBack y configuraciones avanzadas hasta que el usuario lo pida.

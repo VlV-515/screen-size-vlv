@@ -145,16 +145,22 @@ fn displays_at_other_heights_keep_their_position() {
 }
 
 #[test]
-fn accelerators_use_the_menu_syntax() {
-    let menu = |key_code, modifiers| Shortcut { key_code, modifiers }.accelerator();
-    assert_eq!(
-        WindowAction::Left.default_shortcut().accelerator().as_deref(),
-        Some("Ctrl+Cmd+Left")
-    );
-    assert_eq!(menu(49, modifiers::OPTION | modifiers::SHIFT).as_deref(), Some("Alt+Shift+Space"));
-    assert_eq!(menu(0, modifiers::COMMAND).as_deref(), Some("Cmd+A"));
-    assert_eq!([124, 125, 126].map(|k| menu(k, 0).unwrap()), ["Right", "Down", "Up"]);
-    assert_eq!(menu(99, modifiers::COMMAND), None);
+fn supported_keys_have_a_menu_equivalent() {
+    let menu = |key_code| Shortcut { key_code, modifiers: 0 }.menu_key_equivalent();
+    let arrows = ['\u{F702}', '\u{F703}', '\u{F701}', '\u{F700}'];
+    assert_eq!([123, 124, 125, 126].map(|k| menu(k).unwrap()), arrows);
+    assert_eq!([menu(49), menu(0), menu(99)], [Some(' '), Some('a'), None]);
+}
+
+#[test]
+fn words_between_processes_survive_the_trip() {
+    for pane in Pane::ALL {
+        assert_eq!(Pane::from_raw(pane.raw_value()), Some(pane));
+    }
+    for notice in Notice::ALL {
+        assert_eq!(Notice::from_raw(notice.raw_value()), Some(notice));
+    }
+    assert_eq!((Pane::from_raw(""), Notice::from_raw("other")), (None, None));
 }
 
 #[test]

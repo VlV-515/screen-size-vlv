@@ -72,6 +72,8 @@ impl Store {
         if before.shortcuts != after.shortcuts {
             self.set(keys::SHORTCUTS, &NSData::with_bytes(&encode_shortcuts(&after.shortcuts)));
         }
+        // Waits until the other process can read the values.
+        self.0.synchronize();
     }
 
     fn string<T>(&self, key: &str, parse: fn(&str) -> Option<T>) -> Option<T> {

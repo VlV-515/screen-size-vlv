@@ -4,7 +4,7 @@ Enfocate en cambios de implementacion para `screen-size-vlv`.
 
 Prioridades:
 
-- Poner las reglas en `crates/core`, con tests, y las llamadas a macOS en `src-tauri`.
+- Poner las reglas en `crates/core`, con tests, las llamadas a macOS en `crates/agent` (fondo) y `crates/macos` (compartido), y Preferencias en `src-tauri`.
 - Evitar dependencias nuevas.
 - Tratar Accessibility, Carbon hotkeys y ServiceManagement como superficies sensibles.
 - Mantener el MVP limitado a cuatro acciones de ventana.

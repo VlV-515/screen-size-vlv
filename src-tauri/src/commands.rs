@@ -6,15 +6,16 @@ use block2::RcBlock;
 use objc2_foundation::NSOperationQueue;
 use serde::Serialize;
 use ssvl_core::{
-    preview, CenterField, CenterSizingMode, Language, Rect, Settings, Shortcut, Theme, Toggle,
-    WindowAction,
+    preview, CenterField, CenterSizingMode, Language, Notice, Rect, Settings, Shortcut, Theme,
+    Toggle, WindowAction,
 };
+use ssvl_macos::login_item::{self, LoginItem};
+use ssvl_macos::{accessibility, screens};
 use tauri::{AppHandle, Emitter, Manager};
 
 use crate::links::Link;
-use crate::login_item::{self, LoginItem};
 use crate::model::Model;
-use crate::{accessibility, preferences, recorder, screens};
+use crate::{recorder, window};
 
 /// Everything the interface shows. Mirrored in `src/lib/types.ts`.
 #[derive(Clone, Debug, Serialize)]
@@ -123,7 +124,7 @@ pub fn set_center_mode(app: AppHandle, mode: &str) -> Result<(), String> {
 pub fn set_language(app: AppHandle, language: &str) -> Result<(), String> {
     let language = known(Language::from_raw(language), language)?;
     update(&app, |s| s.language = language);
-    preferences::update(&app);
+    window::update(&app);
     Ok(())
 }
 
@@ -131,7 +132,7 @@ pub fn set_language(app: AppHandle, language: &str) -> Result<(), String> {
 pub fn set_theme(app: AppHandle, theme: &str) -> Result<(), String> {
     let theme = known(Theme::from_raw(theme), theme)?;
     update(&app, |s| s.theme = theme);
-    preferences::update(&app);
+    window::update(&app);
     Ok(())
 }
 
@@ -198,7 +199,9 @@ pub fn open_link(link: Link) {
     link.open();
 }
 
+/// Quits the whole app, not only this window.
 #[tauri::command]
 pub fn quit(app: AppHandle) {
+    crate::notify(Notice::Quit);
     app.exit(0);
 }

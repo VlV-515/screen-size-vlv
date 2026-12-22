@@ -1,6 +1,6 @@
 [package]
-name = "screen-size-vlv"
-description = "Moves the front window with global shortcuts on macOS"
+name = "preferences"
+description = "Preferences window, started by the background app"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,12 +11,10 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 ssvl-core = { path = "../crates/core" }
-tauri = { version = "2", features = ["tray-icon", "image-png"] }
+ssvl-macos = { path = "../crates/macos" }
+tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 block2 = "0.6"
 objc2 = "0.6"
 objc2-foundation = "0.3"
 objc2-app-kit = "0.3"
-objc2-core-foundation = "0.3"
-objc2-application-services = "0.3"
-objc2-service-management = "0.3"

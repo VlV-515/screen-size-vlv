@@ -11,10 +11,11 @@ La app mueve y redimensiona la ventana frontal usando Accessibility APIs. El MVP
 1. Lee `AGENTS.md`, `docs/architecture.md` y las reglas en `.codex/rules/`.
 2. Ubica el cambio en el componente correcto:
    - Reglas, ajustes y textos: `crates/core/src/`.
-   - Atajos globales: `src-tauri/src/hotkeys.rs`, `recorder.rs`.
-   - Movimiento de ventanas: `src-tauri/src/window_manager.rs`, `accessibility.rs`, `screens.rs`.
-   - Preferencias: `src/`, `src-tauri/src/commands.rs`, `preferences.rs`.
-   - Overlay: `src-tauri/src/overlay.rs`.
+   - Atajos globales: `crates/agent/src/hotkeys.rs`; grabación en `src-tauri/src/recorder.rs`.
+   - Movimiento de ventanas: `crates/agent/src/window_manager.rs`, `crates/macos/src/accessibility.rs`, `screens.rs`.
+   - Preferencias: `src/`, `src-tauri/src/commands.rs`, `window.rs`.
+   - Overlay: `crates/agent/src/overlay.rs`.
+   - Menú de la barra: `crates/agent/src/status_item.rs`.
    - Empaquetado: `scripts/package-app.sh`, `src-tauri/tauri.conf.json`, `src-tauri/Info.plist`.
 3. Conserva los defaults actuales salvo que el usuario pida cambiarlos:
    - `⌃⌘←`: Left.

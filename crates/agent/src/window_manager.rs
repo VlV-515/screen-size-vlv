@@ -10,16 +10,19 @@ use objc2_app_kit::{
 };
 use objc2_foundation::NSNotification;
 use ssvl_core::{target_frame, CenterConfiguration, Rect, WindowAction, WindowError};
-
-use crate::{accessibility, screens};
+use ssvl_macos::{accessibility, screens};
 
 thread_local! {
     /// Last active application other than this one, for actions chosen while preferences are open.
     static LAST_OTHER: Cell<Option<i32>> = const { Cell::new(None) };
 }
 
-fn other(pid: i32) -> Option<i32> {
-    (pid > 0 && pid.unsigned_abs() != std::process::id()).then_some(pid)
+/// The process of an application, unless it is this app or its Preferences, which share a bundle.
+fn other(app: &NSRunningApplication) -> Option<i32> {
+    let pid = app.processIdentifier();
+    let own = NSRunningApplication::currentApplication();
+    let same_bundle = own.bundleIdentifier().is_some_and(|id| app.bundleIdentifier() == Some(id));
+    (pid > 0 && pid != own.processIdentifier() && !same_bundle).then_some(pid)
 }
 
 /// Starts remembering the active application. Call once, on the main thread.
@@ -30,11 +33,14 @@ pub fn watch_active_application() {
         // SAFETY: constant exported by AppKit.
         let app = info.and_then(|info| info.objectForKey(unsafe { NSWorkspaceApplicationKey }));
         let app = app.and_then(|app| app.downcast::<NSRunningApplication>().ok());
-        if let Some(pid) = app.and_then(|app| other(app.processIdentifier())) {
+        if let Some(pid) = app.and_then(|app| other(&app)) {
             LAST_OTHER.set(Some(pid));
         }
     });
-    let center = NSWorkspace::sharedWorkspace().notificationCenter();
+    let workspace = NSWorkspace::sharedWorkspace();
+    // The application in front right now will not send a notification.
+    LAST_OTHER.set(workspace.frontmostApplication().and_then(|app| other(&app)));
+    let center = workspace.notificationCenter();
     // SAFETY: NSWorkspace posts on the main thread, where the block was created. The center keeps
     // the observer for the life of the app.
     unsafe {
@@ -55,7 +61,7 @@ pub fn perform(action: WindowAction, center: &CenterConfiguration) -> Result<Rec
     }
     let front = NSWorkspace::sharedWorkspace().frontmostApplication();
     let pid = front
-        .and_then(|app| other(app.processIdentifier()))
+        .and_then(|app| other(&app))
         .or_else(|| LAST_OTHER.get())
         .ok_or(WindowError::NoTargetApplication)?;
     let window = accessibility::Window::focused(pid).ok_or(WindowError::NoTargetWindow)?;

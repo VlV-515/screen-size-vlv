@@ -57,30 +57,6 @@ impl Shortcut {
         (key_code != ESCAPE && modifiers != 0).then_some(Self { key_code, modifiers })
     }
 
-    /// The shortcut in the syntax of Tauri menus, such as `Ctrl+Cmd+Left`, if the key is supported.
-    pub fn accelerator(&self) -> Option<String> {
-        let key = match self.key_code {
-            49 => "Space".to_owned(),
-            123 => "Left".to_owned(),
-            124 => "Right".to_owned(),
-            125 => "Down".to_owned(),
-            126 => "Up".to_owned(),
-            code => letter(code)?.to_string(),
-        };
-        let mut parts: Vec<_> = [
-            (modifiers::CONTROL, "Ctrl"),
-            (modifiers::OPTION, "Alt"),
-            (modifiers::SHIFT, "Shift"),
-            (modifiers::COMMAND, "Cmd"),
-        ]
-        .into_iter()
-        .filter(|(bit, _)| self.modifiers & bit != 0)
-        .map(|(_, name)| name.to_owned())
-        .collect();
-        parts.push(key);
-        Some(parts.join("+"))
-    }
-
     /// Symbols separated by spaces, such as `⌃ ⌘ ←`.
     pub fn spaced_display_text(&self) -> String {
         self.display_parts().join(" ")

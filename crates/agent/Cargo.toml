@@ -1,0 +1,15 @@
+[package]
+name = "screen-size-vlv"
+description = "Moves the front window with global shortcuts on macOS"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+ssvl-core = { path = "../core" }
+ssvl-macos = { path = "../macos" }
+block2 = "0.6"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"

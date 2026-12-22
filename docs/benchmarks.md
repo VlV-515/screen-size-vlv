@@ -1,4 +1,27 @@
-# Swift 1.2.0 and Rust 2.0.0
+# Performance
+
+## Rust 2.0.0 and 2.1.0
+
+Version 2.1.0 moves Preferences to their own process. Release builds, measured on December 22, 2026 on an Apple silicon Mac with macOS 27 and one 1920 x 1080 display. Compare numbers only within a table: the load of the Mac differs between days.
+
+| | Swift 1.2.0 | Rust 2.0.0 | Rust 2.1.0 |
+| --- | ---: | ---: | ---: |
+| Time to start | 80 ms | 108 ms | 79 ms |
+| Memory after start | 15 MB | 17 MB | 15 MB |
+| Memory with Preferences open, web view included | not measured | 71 to 77 MB | 86 to 87 MB |
+| Memory after Preferences closes, web view included | not measured | 50 to 51 MB | 15 MB |
+| Time to open Preferences | not measured | 315 ms | 443 ms |
+| Shortcut to window in place, typical | not measured | 10 to 13 ms | 10 to 13 ms |
+| CPU time per action | not measured | 17 ms | 17 ms |
+| App size | 0.8 MB | 8.8 MB | 9.0 MB |
+
+Two processes cost about 0.1 seconds and 10 to 15 MB while Preferences is open. In exchange, nothing of it stays in memory afterwards.
+
+- Start: median of 15 starts for each version, in alternation.
+- Preferences: median of 8 openings, until the window is on screen. Memory: 2 rounds, physical footprint of the app and its WebKit helpers.
+- Actions: 2 runs of 48 for each version, in alternation, with real key events.
+
+## Swift 1.2.0 and Rust 2.0.0
 
 Both release builds, measured on the same Apple silicon Mac with macOS 27 and one 1920 x 1080 display on December 21, 2026.
 
@@ -19,7 +42,7 @@ The Rust version does each action with less CPU. It does not feel faster: both v
 
 The first action after launch took 62 to 80 ms in both versions.
 
-## Method
+### Method
 
 - Actions: 2 runs of 48 actions for each version, in alternation. A test window received real key events and recorded when its frame last changed. The overlay was on.
 - Start: median of 10 starts for each version, until macOS reports that the app finished launching.
