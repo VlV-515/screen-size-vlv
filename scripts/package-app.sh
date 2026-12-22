@@ -26,8 +26,16 @@ fi
 
 [[ -d node_modules ]] || npm ci
 
+# Panic messages carry source paths. Keep the home folder of the builder out of the binary.
+export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$ROOT_DIR=/source --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
+
 # Signing happens below, once, on the final copy.
 env -u APPLE_SIGNING_IDENTITY npm run tauri build -- --bundles app
+
+if grep -qaF "$HOME/" "$BUILT_APP/Contents/MacOS/"*; then
+  echo "The binary contains paths from $HOME" >&2
+  exit 1
+fi
 
 mkdir -p "$ROOT_DIR/dist"
 rm -rf "$APP_DIR"
