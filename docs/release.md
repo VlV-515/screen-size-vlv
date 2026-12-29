@@ -10,7 +10,7 @@ The project uses semantic versioning: `MAJOR.MINOR.PATCH`.
 - `MINOR`: backwards-compatible features.
 - `PATCH`: backwards-compatible fixes and documentation changes.
 
-The version lives in `package.json`, and `version` in `Cargo.toml` must match; packaging stops if they differ. The current version is `2.1.0`.
+The version lives in `package.json`, and `version` in `Cargo.toml` must match; packaging stops if they differ. The current version is `2.2.0`.
 
 ## Build the assets
 
@@ -25,15 +25,15 @@ cargo test --workspace
 The file name carries the architecture of the Mac that builds it. The command creates:
 
 ```text
-dist/screen-size-vlv-2.1.0-macos-arm64-unsigned.zip
-dist/screen-size-vlv-2.1.0-macos-arm64-unsigned.zip.sha256
+dist/screen-size-vlv-2.2.0-macos-arm64-unsigned.zip
+dist/screen-size-vlv-2.2.0-macos-arm64-unsigned.zip.sha256
 ```
 
 Verify the checksum from `dist` so the checksum file stays portable:
 
 ```bash
 cd dist
-shasum -a 256 -c screen-size-vlv-2.1.0-macos-arm64-unsigned.zip.sha256
+shasum -a 256 -c screen-size-vlv-2.2.0-macos-arm64-unsigned.zip.sha256
 ```
 
 Inspect the signed bundle before publishing:
@@ -50,7 +50,7 @@ Then sign the update for the apps already installed. It asks for the password of
 ```
 
 ```text
-dist/screen-size-vlv-2.1.0-macos-arm64.app.tar.gz
+dist/screen-size-vlv-2.2.0-macos-arm64.app.tar.gz
 dist/latest.json
 ```
 
@@ -87,22 +87,22 @@ codesign -d -r- 'dist/Screen size vlv.app'
 
 **Do not delete `Screen size vlv local` from Keychain Access.** A new certificate is another signature, and everyone would have to give the permission again. Its key cannot be exported, so releases always come from this Mac. It lasts ten years.
 
-Releases up to v2.1.0 are ad-hoc signed. None is signed with an Apple Developer ID certificate or notarized, so macOS warns on the first launch. This must be stated in the README and release notes. Do not claim notarization, a clean Gatekeeper launch, or App Store availability until those properties have been independently verified.
+Releases up to v2.1.0 are ad-hoc signed. From v2.2.0 they use the local certificate. None is signed with an Apple Developer ID certificate or notarized, so macOS warns on the first launch. This must be stated in the README and release notes. Do not claim notarization, a clean Gatekeeper launch, or App Store availability until those properties have been independently verified.
 
 ## Publish GitHub Release
 
 Use the exact committed source that generated the assets:
 
 ```bash
-git tag v2.1.0
+git tag v2.2.0
 git push origin main
-git push origin v2.1.0
-gh release create v2.1.0 \
-  dist/screen-size-vlv-2.1.0-macos-arm64-unsigned.zip \
-  dist/screen-size-vlv-2.1.0-macos-arm64-unsigned.zip.sha256 \
-  dist/screen-size-vlv-2.1.0-macos-arm64.app.tar.gz dist/latest.json \
-  --title "Screen size vlv 2.1.0" \
-  --notes-file .github/release-notes/v2.1.0.md
+git push origin v2.2.0
+gh release create v2.2.0 \
+  dist/screen-size-vlv-2.2.0-macos-arm64-unsigned.zip \
+  dist/screen-size-vlv-2.2.0-macos-arm64-unsigned.zip.sha256 \
+  dist/screen-size-vlv-2.2.0-macos-arm64.app.tar.gz dist/latest.json \
+  --title "Screen size vlv 2.2.0" \
+  --notes-file .github/release-notes/v2.2.0.md
 ```
 
 Installed apps read `latest.json` from the release marked as latest, so a release without it leaves them without updates. Drafts and prereleases are not offered.
@@ -110,7 +110,7 @@ Installed apps read `latest.json` from the release marked as latest, so a releas
 Verify the published release:
 
 ```bash
-gh release view v2.1.0 --json assets,url,publishedAt,tagName,name
+gh release view v2.2.0 --json assets,url,publishedAt,tagName,name
 ```
 
 ## SourceForge mirror
@@ -123,4 +123,4 @@ Prepare the exact GitHub release payload before uploading it:
 ./scripts/prepare-sourceforge-release.sh
 ```
 
-Upload only the ZIP, checksum, and release notes in `dist/sourceforge/v2.1.0/`. The mirror must use the same files and clearly state GitHub Releases as the primary source.
+Upload only the ZIP, checksum, and release notes in `dist/sourceforge/v2.2.0/`. The mirror must use the same files and clearly state GitHub Releases as the primary source.

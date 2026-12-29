@@ -9,9 +9,9 @@
 Left, right, centered, or full screen, from any Mac app.<br>
 Free, open source, and local.
 
-[**Download v2.1.0**](https://github.com/VlV-515/screen-size-vlv/releases/tag/v2.1.0) · [Install](#install) · [Shortcuts](#shortcuts) · [What's new](.github/release-notes/v2.1.0.md) · [SourceForge](https://sourceforge.net/projects/screen-size-vlv/)
+[**Download v2.2.0**](https://github.com/VlV-515/screen-size-vlv/releases/tag/v2.2.0) · [Install](#install) · [Shortcuts](#shortcuts) · [What's new](.github/release-notes/v2.2.0.md) · [SourceForge](https://sourceforge.net/projects/screen-size-vlv/)
 
-<img alt="Version 2.1.0" src="https://img.shields.io/badge/version-2.1.0-E6B450?style=flat-square&labelColor=0B0E14">
+<img alt="Version 2.2.0" src="https://img.shields.io/badge/version-2.2.0-E6B450?style=flat-square&labelColor=0B0E14">
 <img alt="macOS 13 or newer" src="https://img.shields.io/badge/macOS-13%2B-73B8FF?style=flat-square&logo=apple&logoColor=white&labelColor=0B0E14">
 <img alt="Built with Rust and Tauri 2" src="https://img.shields.io/badge/Rust-Tauri%202-F26D78?style=flat-square&logo=rust&logoColor=white&labelColor=0B0E14">
 <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7FD962?style=flat-square&labelColor=0B0E14">
@@ -55,12 +55,12 @@ Record your own shortcuts, clear the ones you do not use, or turn them all off. 
 
 ### Download the app
 
-1. Open the [Screen size vlv 2.1.0 release](https://github.com/VlV-515/screen-size-vlv/releases/tag/v2.1.0).
-2. Download `screen-size-vlv-2.1.0-macos-arm64-unsigned.zip` and `screen-size-vlv-2.1.0-macos-arm64-unsigned.zip.sha256`.
+1. Open the [Screen size vlv 2.2.0 release](https://github.com/VlV-515/screen-size-vlv/releases/tag/v2.2.0).
+2. Download `screen-size-vlv-2.2.0-macos-arm64-unsigned.zip` and `screen-size-vlv-2.2.0-macos-arm64-unsigned.zip.sha256`.
 3. Optional but recommended: verify the download from the folder that contains both files.
 
    ```bash
-   shasum -a 256 -c screen-size-vlv-2.1.0-macos-arm64-unsigned.zip.sha256
+   shasum -a 256 -c screen-size-vlv-2.2.0-macos-arm64-unsigned.zip.sha256
    ```
 
 4. Unzip the archive and move `Screen size vlv.app` to `/Applications`.
@@ -69,11 +69,11 @@ Record your own shortcuts, clear the ones you do not use, or turn them all off. 
 
 The download is for Macs with Apple silicon. On an Intel Mac, build from source.
 
-> **Signing status:** v2.1.0 is ad-hoc signed for local distribution. It is not Developer ID signed or notarized by Apple, so Gatekeeper may warn on the first launch. Do not disable system-wide security settings; use Finder's **Open** confirmation for this app after checking that you downloaded it from the release above.
+> **Signing status:** v2.2.0 is signed with the author's own certificate. It is not Developer ID signed or notarized by Apple, so Gatekeeper may warn on the first launch. Do not disable system-wide security settings; use Finder's **Open** confirmation for this app after checking that you downloaded it from the release above.
 
 ### SourceForge mirror
 
-[Screen size vlv on SourceForge](https://sourceforge.net/projects/screen-size-vlv/) is the secondary distribution channel. GitHub Releases remains the primary source for release notes and the matching source tag. When the v2.1.0 mirror files are available, download the same versioned ZIP and `.sha256` checksum there and follow the exact installation steps above.
+[Screen size vlv on SourceForge](https://sourceforge.net/projects/screen-size-vlv/) is the secondary distribution channel. GitHub Releases remains the primary source for release notes and the matching source tag. When the v2.2.0 mirror files are available, download the same versioned ZIP and `.sha256` checksum there and follow the exact installation steps above.
 
 ### Build from source
 
@@ -107,7 +107,7 @@ The permission stays when you update. Only when you come from 2.1.0 or earlier, 
 
 On opening, and every 6 hours, the app asks GitHub for the latest release. When there is a new one, the menu bar menu says so. Nothing is downloaded or installed until you choose **Update and restart** in **Preferences > Updates**, and only versions signed by the author are accepted.
 
-The app sends nothing about you or your windows, though GitHub sees your IP address, like any site. You can turn the search off there, and still use **Check now**. Version 2.1.0 and earlier do not have this: install the next one by hand.
+The app sends nothing about you or your windows, though GitHub sees your IP address, like any site. You can turn the search off there, and still use **Check now**. Version 2.1.0 and earlier do not have this: install 2.2.0 by hand.
 
 ## Performance
 
@@ -125,7 +125,7 @@ GitHub Releases are the primary download channel. Each release uses semantic ver
 - a SHA-256 checksum file
 - a signed update and `latest.json`, which installed apps read
 - release notes
-- the matching Git tag, such as `v2.1.0`
+- the matching Git tag, such as `v2.2.0`
 
 [SourceForge](https://sourceforge.net/projects/screen-size-vlv/) is the secondary mirror for Screen size vlv. It must contain the exact GitHub release ZIP and checksum—not a separate build. GitHub Releases remains the primary source for release notes and source tags.
 
@@ -138,8 +138,8 @@ The version lives in `package.json`, and `Cargo.toml` must match. For maintainer
 This produces:
 
 ```text
-dist/screen-size-vlv-2.1.0-macos-arm64-unsigned.zip
-dist/screen-size-vlv-2.1.0-macos-arm64-unsigned.zip.sha256
+dist/screen-size-vlv-2.2.0-macos-arm64-unsigned.zip
+dist/screen-size-vlv-2.2.0-macos-arm64-unsigned.zip.sha256
 ```
 
 See [docs/release.md](docs/release.md) for the reproducible release workflow and signing policy.

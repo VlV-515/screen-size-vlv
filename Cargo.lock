@@ -2414,7 +2414,7 @@ checksum = "925383efa346730478fb4838dbe9137d2a47675ad789c546d150a6e1dd4ab31c"
 
 [[package]]
 name = "preferences"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "block2",
  "objc2",
@@ -2804,7 +2804,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "screen-size-vlv"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "block2",
  "objc2",
@@ -3097,7 +3097,7 @@ dependencies = [
 
 [[package]]
 name = "ssvl-core"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "proptest",
  "serde",
@@ -3106,7 +3106,7 @@ dependencies = [
 
 [[package]]
 name = "ssvl-macos"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "objc2",
  "objc2-app-kit",
