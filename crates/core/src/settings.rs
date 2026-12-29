@@ -64,11 +64,13 @@ pub enum Toggle {
     ShortcutsEnabled,
     /// Resize the window when centering.
     CenterResizesWindow,
+    /// Look for new versions without being asked.
+    LookForUpdates,
 }
 
 impl Toggle {
     /// Every toggle.
-    pub const ALL: [Self; 7] = [
+    pub const ALL: [Self; 8] = [
         Self::LaunchAtLogin,
         Self::ShowPreferencesOnLaunch,
         Self::ShowMenuBarIcon,
@@ -76,6 +78,7 @@ impl Toggle {
         Self::ShowVisualOverlay,
         Self::ShortcutsEnabled,
         Self::CenterResizesWindow,
+        Self::LookForUpdates,
     ];
 
     /// Parses a storage key.
@@ -93,6 +96,7 @@ impl Toggle {
             Self::ShowVisualOverlay => "showVisualOverlay",
             Self::ShortcutsEnabled => "shortcutsEnabled",
             Self::CenterResizesWindow => "centerResizesWindow",
+            Self::LookForUpdates => "lookForUpdates",
         }
     }
 }
@@ -168,7 +172,7 @@ impl Default for Settings {
             theme: Theme::Dark,
             center_mode: CenterSizingMode::Relative,
             shortcuts: Self::default_shortcuts(),
-            toggles: [false, false, true, true, true, true, true],
+            toggles: [false, false, true, true, true, true, true, true],
             center: [800.0, 600.0, 85.0, 90.0],
         }
     }

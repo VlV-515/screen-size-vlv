@@ -43,6 +43,12 @@ Después de cambiar textos en `crates/core/src/localization.rs`:
 cargo run -p ssvl-core --example texts > src/lib/texts.json
 ```
 
+Firmar la actualización de la app que está en `dist/` (pide la contraseña de la clave):
+
+```sh
+./scripts/package-update.sh
+```
+
 Notas:
 
 - `open 'dist/Screen size vlv.app'` lanza GUI y puede pedir permisos de Accesibilidad.

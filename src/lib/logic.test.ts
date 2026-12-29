@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nextTab, palette, parseSize, spoken, translate } from './logic';
+import { nextTab, palette, parseSize, plainNotes, spoken, translate } from './logic';
 import texts from './texts.json';
 
 describe('texts', () => {
@@ -39,5 +39,11 @@ describe('nextTab', () => {
     expect(nextTab(tabs, 'c', 'ArrowDown')).toBe('a');
     expect(nextTab(tabs, 'a', 'ArrowUp')).toBe('c');
     expect(nextTab(tabs, 'a', 'Enter')).toBeNull();
+  });
+});
+
+describe('plainNotes', () => {
+  it('removes the marks and keeps the text', () => {
+    expect(plainNotes("## What's new\n\n- **Faster:** a # stays.\n")).toBe("What's new\n\n- Faster: a # stays.");
   });
 });

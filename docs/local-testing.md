@@ -13,4 +13,4 @@ Use the packaged app to test shortcuts: macOS grants Accessibility permission to
 
 Check the four actions, the overlay, recording a shortcut that is already in use, and opening the app again with the menu bar icon hidden. While Preferences is open there are two processes; closing the window must leave only the background one.
 
-To review only the interface, run `npm run dev` and open the address it prints. The answers are fictional. `npm run tauri dev` opens the real Preferences window alone, without shortcuts or menu bar icon.
+To review only the interface, run `npm run dev` and open the address it prints. The answers are fictional. Add `?update` to pretend that there is a new version, or `?update=fail` for one with a wrong signature. `npm run tauri dev` opens the real Preferences window alone, without shortcuts or menu bar icon.

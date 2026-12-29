@@ -1,7 +1,8 @@
 //! Preferences of Screen size vlv: one window, in a process that ends when it closes.
 //!
 //! The background app starts it with the section to show, see `crates/agent/src/preferences.rs`.
-//! Started by hand, as in development, it works alone.
+//! Started by hand, as in development, it works alone. The background app also starts it without a
+//! window to look for new versions, see `update.rs`.
 //!
 //! All state changes happen on the main thread: Tauri runs synchronous commands and window events
 //! there.
@@ -11,20 +12,26 @@ mod commands;
 mod links;
 mod model;
 mod recorder;
+mod update;
 mod window;
 
 use std::io::{self, Write};
 use std::thread;
 
-use ssvl_core::{Notice, Pane};
-use tauri::{AppHandle, Manager, RunEvent};
+use ssvl_core::{Notice, Pane, LOOK};
+use tauri::{AppHandle, Context, Manager, RunEvent};
 
 use model::Model;
 
 fn main() {
-    let requested = std::env::args().nth(1).and_then(|word| Pane::from_raw(&word));
+    let argument = std::env::args().nth(1);
+    if argument.as_deref() == Some(LOOK) {
+        return update::look_and_end();
+    }
+    let requested = argument.and_then(|word| Pane::from_raw(&word));
     let app = tauri::Builder::default()
         .menu(window::menu)
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             commands::state,
             commands::set_toggle,
@@ -37,6 +44,8 @@ fn main() {
             commands::restore_shortcuts,
             commands::request_accessibility,
             commands::open_link,
+            commands::check_update,
+            commands::install_update,
             commands::quit,
         ])
         .setup(move |app| {
@@ -44,35 +53,53 @@ fn main() {
             let model = Model::load();
             model.sync_login_item();
             app.manage(model);
-            window::show(app.handle(), requested.unwrap_or(Pane::General));
+            app.manage(update::Updates::default());
+            show(app.handle(), requested.unwrap_or(Pane::General));
             if requested.is_some() {
                 follow_background_app(app.handle().clone());
             }
             Ok(())
         })
-        .build(tauri::generate_context!())
+        .build(context())
         .expect("the bundled configuration is valid");
 
-    app.run(|app, event| {
+    app.run(|app, event| match event {
         // macOS may send "open again" to either process.
-        if let RunEvent::Reopen { .. } = event {
-            window::show(app, Pane::General);
-        }
+        RunEvent::Reopen { .. } => show(app, Pane::General),
+        // The window closed, but half an app must not stay behind.
+        RunEvent::ExitRequested { api, .. } if update::installing(app) => api.prevent_exit(),
+        _ => {}
     });
 }
 
-/// Shows the sections that the background app asks for, and quits when it does.
+/// The macro embeds the interface, so it is used once.
+fn context() -> Context {
+    tauri::generate_context!()
+}
+
+fn show(app: &AppHandle, pane: Pane) {
+    window::show(app, pane);
+    if pane == Pane::Updates {
+        update::look(app, true);
+    }
+}
+
+/// Shows what the background app asks for, and quits when it does.
 fn follow_background_app(app: AppHandle) {
     thread::spawn(move || {
         for line in io::stdin().lines().map_while(Result::ok) {
             if let Some(pane) = Pane::from_raw(&line) {
                 let handle = app.clone();
-                if app.run_on_main_thread(move || window::show(&handle, pane)).is_err() {
+                if app.run_on_main_thread(move || show(&handle, pane)).is_err() {
                     break;
                 }
+            } else if Notice::from_raw(&line) == Some(Notice::Found) {
+                update::look(&app, false);
             }
         }
-        app.exit(0);
+        if update::background_app_ended(&app) {
+            app.exit(0);
+        }
     });
 }
 

@@ -21,6 +21,10 @@ Two processes cost about 0.1 seconds and 10 to 15 MB while Preferences is open. 
 - Preferences: median of 8 openings, until the window is on screen. Memory: 2 rounds, physical footprint of the app and its WebKit helpers.
 - Actions: 2 runs of 48 for each version, in alternation, with real key events.
 
+## Looking for updates
+
+Measured on December 28, 2026 with the background app of 2.1.0 and the one that looks for updates, 3 rounds in alternation, 8 seconds after each start. Both use 12 to 13 MB when idle. Each search is a separate process that lasts about 0.5 seconds and reaches about 8 MB.
+
 ## Swift 1.2.0 and Rust 2.0.0
 
 Both release builds, measured on the same Apple silicon Mac with macOS 27 and one 1920 x 1080 display on December 21, 2026.

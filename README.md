@@ -40,7 +40,8 @@ Record your own shortcuts, clear the ones you do not use, or turn them all off. 
 - **Dark, light, or system theme**, with the Ayu palette.
 - **English and Spanish (Mexico).**
 - **Starts at login**, if you want.
-- **Private.** No account, ads, analytics, or cloud. Your settings stay on your Mac.
+- **Updates itself, if you accept.** Signed versions only, and never without a click.
+- **Private.** No account, ads, analytics, or cloud. Your settings stay on your Mac. The only connection is to the [updates](#updates) on GitHub, and you can turn off the automatic search.
 
 <p align="center">
   <img src="docs/assets/readme/preferences-general.png" width="49%" alt="General preferences in the dark theme">
@@ -102,6 +103,12 @@ macOS protects the windows of other apps, so Screen size vlv needs **Accessibili
 
 The permission stays when you update. Only when you come from 2.1.0 or earlier, or from a build without the same certificate, remove Screen size vlv from that list and add it again.
 
+## Updates
+
+On opening, and every 6 hours, the app asks GitHub for the latest release. When there is a new one, the menu bar menu says so. Nothing is downloaded or installed until you choose **Update and restart** in **Preferences > Updates**, and only versions signed by the author are accepted.
+
+The app sends nothing about you or your windows, though GitHub sees your IP address, like any site. You can turn the search off there, and still use **Check now**. Version 2.1.0 and earlier do not have this: install the next one by hand.
+
 ## Performance
 
 Moving a window takes about 10 ms, and the app uses about 15 MB of memory in the background. Preferences run in their own process, so closing the window gives all its memory back. [See the measurements](docs/benchmarks.md), including what got heavier since the Swift version.
@@ -116,6 +123,7 @@ GitHub Releases are the primary download channel. Each release uses semantic ver
 
 - a versioned macOS ZIP
 - a SHA-256 checksum file
+- a signed update and `latest.json`, which installed apps read
 - release notes
 - the matching Git tag, such as `v2.1.0`
 

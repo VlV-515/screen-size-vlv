@@ -41,6 +41,7 @@ define_class!(
                 Some(Choice::Action(action)) => crate::perform(action),
                 Some(Choice::Preferences) => preferences::show(Pane::General),
                 Some(Choice::About) => preferences::show(Pane::About),
+                Some(Choice::Updates) => preferences::show(Pane::Updates),
                 Some(Choice::Quit) => NSApplication::sharedApplication(self.mtm()).terminate(None),
                 None => {}
             }

@@ -12,6 +12,7 @@ mod hotkeys;
 mod overlay;
 mod preferences;
 mod status_item;
+mod updates;
 mod window_manager;
 
 use objc2::runtime::ProtocolObject;
@@ -40,6 +41,7 @@ fn start(mtm: MainThreadMarker) {
         eprintln!("login item: {error}");
     }
     refresh(mtm, false);
+    updates::keep_looking();
     if settings.is_on(Toggle::ShowPreferencesOnLaunch) {
         preferences::show(Pane::General);
     }

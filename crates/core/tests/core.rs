@@ -56,7 +56,8 @@ fn defaults_match_a_fresh_installation() {
             "showTooltips",
             "showVisualOverlay",
             "shortcutsEnabled",
-            "centerResizesWindow"
+            "centerResizesWindow",
+            "lookForUpdates"
         ]
     );
     assert_eq!(CenterField::ALL.map(|f| s.center_value(f)), [800.0, 600.0, 85.0, 90.0]);
@@ -89,7 +90,7 @@ fn storage_keys_are_unique() {
     let total = all.len();
     all.sort_unstable();
     all.dedup();
-    assert_eq!((all.len(), total), (15, 15));
+    assert_eq!((all.len(), total), (16, 16));
 }
 
 #[test]

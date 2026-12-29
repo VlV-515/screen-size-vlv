@@ -37,3 +37,6 @@ export function nextTab<T>(tabs: readonly T[], current: T, key: string): T | nul
   if (!step) return null;
   return tabs[(tabs.indexOf(current) + step + tabs.length) % tabs.length];
 }
+
+/** Release notes come in Markdown and are shown as plain text. */
+export const plainNotes = (markdown: string): string => markdown.replace(/^#+ /gm, '').replaceAll('**', '').trim();

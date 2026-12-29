@@ -9,6 +9,7 @@ El alcance actual incluye solo:
 - Preferencias generales.
 - Atajos configurables.
 - Overlay visual.
+- Actualizaciones firmadas desde los releases de GitHub, instaladas solo con un clic.
 - Idioma ingles por defecto y Espanol (Mexico) opcional.
 
 No agregar acciones de SizeUp que el usuario dijo que no usa:

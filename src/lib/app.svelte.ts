@@ -4,7 +4,7 @@ import { listen } from '@tauri-apps/api/event';
 import { palette, translate, type TextKey } from './logic';
 import type { ActionId, CenterKey, Language, LinkName, SizingMode, State, Theme, ToggleKey } from './types';
 
-export const PANES = ['general', 'shortcuts', 'about'] as const;
+export const PANES = ['general', 'shortcuts', 'updates', 'about'] as const;
 export type Pane = (typeof PANES)[number];
 
 const asPane = (name: string): Pane => PANES.find((pane) => pane === name) ?? 'general';
@@ -46,6 +46,8 @@ export const actions = {
   restoreShortcuts: () => call('restore_shortcuts'),
   requestAccessibility: () => call('request_accessibility'),
   open: (link: LinkName) => call('open_link', { link }),
+  checkUpdate: () => call('check_update'),
+  installUpdate: () => call('install_update'),
   quit: () => call('quit'),
 };
 

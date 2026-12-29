@@ -21,7 +21,7 @@ pub fn show(app: &AppHandle, pane: Pane) {
 
 fn try_show(app: &AppHandle, pane: Pane) -> tauri::Result<()> {
     if let Some(window) = app.get_webview_window(LABEL) {
-        if pane == Pane::About {
+        if pane != Pane::General {
             window.emit("pane", pane.raw_value())?;
         }
         window.unminimize()?;

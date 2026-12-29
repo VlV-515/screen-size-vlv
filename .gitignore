@@ -8,3 +8,5 @@ target/
 node_modules/
 /build/
 src-tauri/gen/
+*.key
+*.key.pub

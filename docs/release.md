@@ -43,6 +43,34 @@ codesign --verify --deep --strict --verbose=2 'dist/Screen size vlv.app'
 plutil -p 'dist/Screen size vlv.app/Contents/Info.plist'
 ```
 
+Then sign the update for the apps already installed. It asks for the password of the [key](#key-for-updates), and refuses an app without a certificate:
+
+```bash
+./scripts/package-update.sh
+```
+
+```text
+dist/screen-size-vlv-2.1.0-macos-arm64.app.tar.gz
+dist/latest.json
+```
+
+The app shows the notes up to `## Before updating` or `## Install`.
+
+## Key for updates
+
+Create it once, outside the repository, with a password:
+
+```bash
+mkdir -p ~/.tauri
+npx tauri signer generate -w ~/.tauri/screen-size-vlv.key
+```
+
+Copy the content of `~/.tauri/screen-size-vlv.key.pub` to `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`. That half is public. While it is empty, the app does not look for updates.
+
+**Keep a copy of `screen-size-vlv.key` and its password outside this Mac, and never publish them.** Without them no installed app can be updated again, and anyone who has them can sign updates. The first version with a key is installed by hand; the next ones arrive on their own.
+
+To use another file, set `TAURI_SIGNING_PRIVATE_KEY_PATH`.
+
 ## Signing policy
 
 macOS ties the Accessibility permission to the signature. Without a certificate every build is another app and loses it, so create one once, only for this Mac:
@@ -72,9 +100,12 @@ git push origin v2.1.0
 gh release create v2.1.0 \
   dist/screen-size-vlv-2.1.0-macos-arm64-unsigned.zip \
   dist/screen-size-vlv-2.1.0-macos-arm64-unsigned.zip.sha256 \
+  dist/screen-size-vlv-2.1.0-macos-arm64.app.tar.gz dist/latest.json \
   --title "Screen size vlv 2.1.0" \
   --notes-file .github/release-notes/v2.1.0.md
 ```
+
+Installed apps read `latest.json` from the release marked as latest, so a release without it leaves them without updates. Drafts and prereleases are not offered.
 
 Verify the published release:
 

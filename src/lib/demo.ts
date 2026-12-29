@@ -1,5 +1,11 @@
-/** Fictional answers to review the interface in a browser, without the app (`npm run dev`). */
-import type { ActionId, CenterKey, Language, SizingMode, State, Theme, ToggleKey } from './types';
+/**
+ * Fictional answers to review the interface in a browser, without the app (`npm run dev`).
+ * `?update` in the address pretends that there is a new version, and `?update=fail` that its signature is wrong.
+ */
+import type { ActionId, CenterKey, Language, SizingMode, State, Theme, ToggleKey, Update } from './types';
+
+const options = new URLSearchParams(location.search);
+const FOUND = { phase: 'found', version: '9.0.0', notes: "## What's new\n\n- **Fictional feature:** only to see this section." } as const;
 
 const defaults = (): Pick<State, 'actions'> => ({
   actions: [
@@ -22,6 +28,7 @@ const state: State = {
     showVisualOverlay: true,
     shortcutsEnabled: true,
     centerResizesWindow: true,
+    lookForUpdates: true,
   },
   centerMode: 'relative',
   centerValues: {
@@ -35,6 +42,7 @@ const state: State = {
   loginItem: 'off',
   loginError: null,
   version: '0.0.0',
+  update: { phase: 'idle', version: null, notes: '', percent: 0, error: null, ...(options.has('update') && FOUND) },
 };
 
 const action = (id: ActionId) => state.actions.find((a) => a.id === id)!;
@@ -48,6 +56,23 @@ function preview() {
   action('center').preview = [(1 - width) / 2, (1 - height) / 2, width, height];
 }
 
+async function changeUpdate(part: Partial<Update>) {
+  Object.assign(state.update, part);
+  notify(structuredClone(state));
+  await new Promise((resolve) => setTimeout(resolve, 200));
+}
+
+async function check() {
+  await changeUpdate({ phase: 'checking', error: null });
+  await changeUpdate(options.has('update') ? FOUND : { phase: 'latest' });
+}
+
+async function install() {
+  for (let percent = 0; percent <= 100; percent += 10) await changeUpdate({ phase: 'downloading', percent, error: null });
+  await changeUpdate({ phase: 'installing' });
+  if (options.get('update') === 'fail') await changeUpdate({ phase: 'found', error: { text: 'updateSignatureError', detail: 'The signature verification failed' } });
+}
+
 const commands: Record<string, (args: never) => void> = {
   set_toggle: ({ key, on }: { key: ToggleKey; on: boolean }) => (state.toggles[key] = on),
   set_center_value: ({ key, value }: { key: CenterKey; value: number }) => (state.centerValues[key] = value),
@@ -57,6 +82,8 @@ const commands: Record<string, (args: never) => void> = {
   record: (args: { action: ActionId | null }) => (state.recording = args.action),
   clear_shortcut: (args: { action: ActionId }) => (action(args.action).keys = []),
   restore_shortcuts: () => Object.assign(state, defaults()),
+  check_update: () => void check(),
+  install_update: () => void install(),
   request_accessibility: () => (state.trusted = true),
 };
 

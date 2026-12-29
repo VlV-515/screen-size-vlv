@@ -15,7 +15,7 @@ use tauri::{AppHandle, Emitter, Manager};
 
 use crate::links::Link;
 use crate::model::Model;
-use crate::{recorder, window};
+use crate::{recorder, update, window};
 
 /// Everything the interface shows. Mirrored in `src/lib/types.ts`.
 #[derive(Clone, Debug, Serialize)]
@@ -32,6 +32,7 @@ pub struct State {
     login_item: LoginItem,
     login_error: Option<String>,
     version: String,
+    update: update::Status,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -65,6 +66,7 @@ fn snapshot(app: &AppHandle) -> State {
         login_item: login_item::status(),
         login_error: model.login_error(),
         version: app.package_info().version.to_string(),
+        update: update::status(app),
     }
 }
 
@@ -77,7 +79,7 @@ pub fn emit_state(app: &AppHandle) {
     }
 }
 
-fn update(app: &AppHandle, change: impl FnOnce(&mut Settings)) {
+fn edit(app: &AppHandle, change: impl FnOnce(&mut Settings)) {
     app.state::<Model>().update(change);
     crate::refresh(app);
 }
@@ -109,21 +111,21 @@ pub fn set_center_value(app: AppHandle, key: &str, value: f64) -> Result<(), Str
     if !value.is_finite() {
         return Err(format!("not a number: {value}"));
     }
-    update(&app, |s| s.set_center_value(field, field.clamp(value.round())));
+    edit(&app, |s| s.set_center_value(field, field.clamp(value.round())));
     Ok(())
 }
 
 #[tauri::command]
 pub fn set_center_mode(app: AppHandle, mode: &str) -> Result<(), String> {
     let mode = known(CenterSizingMode::from_raw(mode), mode)?;
-    update(&app, |s| s.center_mode = mode);
+    edit(&app, |s| s.center_mode = mode);
     Ok(())
 }
 
 #[tauri::command]
 pub fn set_language(app: AppHandle, language: &str) -> Result<(), String> {
     let language = known(Language::from_raw(language), language)?;
-    update(&app, |s| s.language = language);
+    edit(&app, |s| s.language = language);
     window::update(&app);
     Ok(())
 }
@@ -131,7 +133,7 @@ pub fn set_language(app: AppHandle, language: &str) -> Result<(), String> {
 #[tauri::command]
 pub fn set_theme(app: AppHandle, theme: &str) -> Result<(), String> {
     let theme = known(Theme::from_raw(theme), theme)?;
-    update(&app, |s| s.theme = theme);
+    edit(&app, |s| s.theme = theme);
     window::update(&app);
     Ok(())
 }
@@ -175,7 +177,7 @@ fn finish_recording(app: &AppHandle, action: WindowAction, shortcut: Option<Shor
 #[tauri::command]
 pub fn clear_shortcut(app: AppHandle, action: &str) -> Result<(), String> {
     let action = known(WindowAction::from_raw(action), action)?;
-    update(&app, |s| {
+    edit(&app, |s| {
         s.shortcuts.remove(&action);
     });
     Ok(())
@@ -183,7 +185,7 @@ pub fn clear_shortcut(app: AppHandle, action: &str) -> Result<(), String> {
 
 #[tauri::command]
 pub fn restore_shortcuts(app: AppHandle) {
-    update(&app, |s| {
+    edit(&app, |s| {
         s.shortcuts = Settings::default_shortcuts();
         s.set_toggle(Toggle::ShortcutsEnabled, true);
     });
@@ -197,6 +199,18 @@ pub fn request_accessibility() {
 #[tauri::command]
 pub fn open_link(link: Link) {
     link.open();
+}
+
+/// Looks for a new version. The answer comes in the state.
+#[tauri::command]
+pub fn check_update(app: AppHandle) {
+    update::look(&app, true);
+}
+
+/// Downloads the version found, replaces the app and opens the new one.
+#[tauri::command]
+pub fn install_update(app: AppHandle) {
+    update::install(&app);
 }
 
 /// Quits the whole app, not only this window.

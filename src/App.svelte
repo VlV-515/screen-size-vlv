@@ -1,13 +1,14 @@
 <script lang="ts">
-  import { Command, Info, SlidersHorizontal } from '@lucide/svelte';
+  import { CircleArrowDown, Command, Info, SlidersHorizontal } from '@lucide/svelte';
   import { app, PANES, t, type Pane } from './lib/app.svelte';
   import { nextTab } from './lib/logic';
   import About from './components/About.svelte';
   import General from './components/General.svelte';
   import Shortcuts from './components/Shortcuts.svelte';
+  import Updates from './components/Updates.svelte';
 
-  const ICONS = { general: SlidersHorizontal, shortcuts: Command, about: Info };
-  const VIEWS = { general: General, shortcuts: Shortcuts, about: About };
+  const ICONS = { general: SlidersHorizontal, shortcuts: Command, updates: CircleArrowDown, about: Info };
+  const VIEWS = { general: General, shortcuts: Shortcuts, updates: Updates, about: About };
   let tabs = $state<HTMLElement>()!;
 
   function onkeydown(event: KeyboardEvent) {
@@ -28,6 +29,7 @@
           {const Icon = ICONS[pane]}
           <button id="tab-{pane}" role="tab" aria-selected={app.pane === pane} aria-controls="pane" tabindex={app.pane === pane ? 0 : -1} onclick={() => (app.pane = pane)}>
             <Icon size={16} />{t(pane)}
+            {#if pane === 'updates' && app.state.update.version}<span class="dot" role="img" aria-label={t('updateTitle')}></span>{/if}
           </button>
         {/each}
       </div>
@@ -53,6 +55,7 @@
   .tabs button:hover { color: var(--ink); }
   .tabs [aria-selected='true'] { background: var(--raised); color: var(--ink); font-weight: 600; }
   .tabs [aria-selected='true'] :global(svg) { color: var(--accent-ink); }
+  .dot { width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: var(--accent); }
   main { display: flex; flex-direction: column; min-height: 0; }
   header { padding: 20px 24px 4px; }
   h1 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }

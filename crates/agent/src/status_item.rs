@@ -12,6 +12,8 @@ use objc2_app_kit::{
 use objc2_foundation::{NSData, NSSize, NSString};
 use ssvl_core::{modifiers, text, Settings, Shortcut, Text, Toggle, WindowAction};
 
+use crate::updates;
+
 const ICON: &[u8] = include_bytes!("../tray.png");
 const ICON_SIDE: f64 = 18.0;
 
@@ -25,6 +27,7 @@ pub enum Choice {
     Action(WindowAction),
     Preferences,
     About,
+    Updates,
     Quit,
 }
 
@@ -35,6 +38,7 @@ impl Choice {
             Self::Preferences => -1,
             Self::About => -2,
             Self::Quit => -3,
+            Self::Updates => -4,
             Self::Action(action) => action.id() as isize,
         }
     }
@@ -44,12 +48,13 @@ impl Choice {
             -1 => Some(Self::Preferences),
             -2 => Some(Self::About),
             -3 => Some(Self::Quit),
+            -4 => Some(Self::Updates),
             id => WindowAction::from_id(u32::try_from(id).ok()?).map(Self::Action),
         }
     }
 }
 
-/// Shows, updates or removes the icon to match the settings.
+/// Shows, updates or removes the icon to match the settings and the last search for updates.
 pub fn update(settings: &Settings, mtm: MainThreadMarker) {
     let bar = NSStatusBar::systemStatusBar();
     if !settings.is_on(Toggle::ShowMenuBarIcon) {
@@ -85,6 +90,8 @@ fn menu(settings: &Settings, mtm: MainThreadMarker) -> Retained<NSMenu> {
     menu.addItem(&NSMenuItem::separatorItem(mtm));
     add(Choice::Preferences, text(language, Text::Preferences), command(','));
     add(Choice::About, text(language, Text::AboutScreenSize), None);
+    let updates = if updates::found() { Text::UpdateAvailable } else { Text::CheckForUpdates };
+    add(Choice::Updates, text(language, updates), None);
     menu.addItem(&NSMenuItem::separatorItem(mtm));
     add(Choice::Quit, text(language, Text::Quit), command('q'));
     menu
@@ -134,8 +141,8 @@ mod tests {
     #[test]
     fn every_choice_survives_its_tag() {
         let actions = WindowAction::ALL.map(Choice::Action);
-        for choice in actions.into_iter().chain([Choice::Preferences, Choice::About, Choice::Quit])
-        {
+        let others = [Choice::Preferences, Choice::About, Choice::Updates, Choice::Quit];
+        for choice in actions.into_iter().chain(others) {
             assert_eq!(Choice::from_tag(choice.tag()), Some(choice));
         }
         assert_eq!(Choice::from_tag(99), None);

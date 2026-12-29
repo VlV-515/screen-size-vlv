@@ -16,7 +16,7 @@ mod shortcut;
 pub use action::WindowAction;
 pub use error::WindowError;
 pub use geometry::{preview, target_frame, CenterConfiguration, CenterSizingMode, Rect};
-pub use link::{Notice, Pane};
+pub use link::{Notice, Pane, LOOK};
 pub use localization::{text, texts_json, Language, Text};
 pub use settings::{keys, CenterField, Settings, Theme, Toggle};
 pub use shortcut::{decode_shortcuts, encode_shortcuts, modifiers, Shortcut, Shortcuts};
