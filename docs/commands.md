@@ -46,7 +46,7 @@ cargo run -p ssvl-core --example texts > src/lib/texts.json
 Notas:
 
 - `open 'dist/Screen size vlv.app'` lanza GUI y puede pedir permisos de Accesibilidad.
-- El bundle usa firma ad-hoc; sirve para pruebas locales, no para distribución pública final.
+- El bundle se firma con `CODESIGN_IDENTITY`, o con el certificado de `./scripts/local-certificate.sh`, o ad-hoc si no hay ninguno. Solo los dos primeros conservan el permiso de Accesibilidad entre builds. Ver [release.md](release.md#signing-policy).
 - La versión vive en `package.json`; `Cargo.toml` debe coincidir.
 - El bloque generado de arriba aún menciona `swift build`, que ya solo aplica en `legacy/swift`.
 - Los íconos salen de `Support/AppIcon.svg` y `Support/TrayIcon.svg`. Después de editarlos: `python3 scripts/generate-app-icon.py`.

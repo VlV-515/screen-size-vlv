@@ -9,4 +9,4 @@
 - No agregar dependencias sin necesidad clara.
 - Probar Accessibility con el bundle `.app`.
 - Mantener `LSUIElement` para que la app viva en menu bar.
-- Tratar la firma ad-hoc como local-testing only.
+- Firmar con el certificado local `Screen size vlv local`; la firma ad-hoc pierde el permiso de Accesibilidad en cada build y no se publica.

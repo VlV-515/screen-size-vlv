@@ -21,4 +21,3 @@ rm -f "$ARCHIVE_PATH" "$ARCHIVE_PATH.sha256"
 
 echo "Created $ARCHIVE_PATH"
 echo "Created $ARCHIVE_PATH.sha256"
-echo "Release build: ad-hoc signed only. No Developer ID. Not notarized."

@@ -45,7 +45,21 @@ plutil -p 'dist/Screen size vlv.app/Contents/Info.plist'
 
 ## Signing policy
 
-The v2.1.0 release is ad-hoc signed only. It is not signed with an Apple Developer ID certificate and it is not notarized. This must be stated in the README and release notes. Do not claim notarization, a clean Gatekeeper launch, or App Store availability until those properties have been independently verified.
+macOS ties the Accessibility permission to the signature. Without a certificate every build is another app and loses it, so create one once, only for this Mac:
+
+```bash
+./scripts/local-certificate.sh
+```
+
+`package-app.sh` uses it from then on, and every version keeps the permission. The change from a build without it asks one last time. To check a build, compare this line with the one of the installed app. It must have the same `certificate leaf`:
+
+```bash
+codesign -d -r- 'dist/Screen size vlv.app'
+```
+
+**Do not delete `Screen size vlv local` from Keychain Access.** A new certificate is another signature, and everyone would have to give the permission again. Its key cannot be exported, so releases always come from this Mac. It lasts ten years.
+
+Releases up to v2.1.0 are ad-hoc signed. None is signed with an Apple Developer ID certificate or notarized, so macOS warns on the first launch. This must be stated in the README and release notes. Do not claim notarization, a clean Gatekeeper launch, or App Store availability until those properties have been independently verified.
 
 ## Publish GitHub Release
 

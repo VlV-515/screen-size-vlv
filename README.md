@@ -100,7 +100,7 @@ macOS protects the windows of other apps, so Screen size vlv needs **Accessibili
 3. Turn on Screen size vlv in **System Settings > Privacy & Security > Accessibility**.
 4. Go to any window and press a shortcut.
 
-If you update the app and windows stop moving, remove it from that list and add it again. macOS ties the permission to each ad-hoc signed build.
+The permission stays when you update. Only when you come from 2.1.0 or earlier, or from a build without the same certificate, remove Screen size vlv from that list and add it again.
 
 ## Performance
 

@@ -9,7 +9,7 @@ Use the packaged app to test shortcuts: macOS grants Accessibility permission to
    ./scripts/package-app.sh && open 'dist/Screen size vlv.app'
    ```
 
-3. Allow Accessibility access. The ad-hoc signature changes with every build, so macOS may ask again. If the switch is already on and windows do not move, remove the app from the list in System Settings and add it back.
+3. Allow Accessibility access. With the [local certificate](release.md#signing-policy) the permission stays between builds. Changing from a build without it asks one last time: if the switch is already on and windows do not move, remove the app from the list in System Settings and add it back. Without the certificate, that happens after every build.
 
 Check the four actions, the overlay, recording a shortcut that is already in use, and opening the app again with the menu bar icon hidden. While Preferences is open there are two processes; closing the window must leave only the background one.
 
